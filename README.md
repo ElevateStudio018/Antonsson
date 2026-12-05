@@ -1,23 +1,16 @@
-# The Popping Company: 20 UX-designpaket
+# The Popping Company · Seriously good popcorn
 
-Grov analys av thepoppingcompany.se och 20 klickbara startsidor, en per designriktning.
+Konceptsajt för The Popping Company. En sida, ett formspråk: krämvitt papper, svart bläck och kärnornas egna färger (Big Yellow, Perfect Mix, Red, Blue, White Mini).
 
-- `index.html` – översikt: nuläge, styrkor, problem, möjligheter och alla 20 paket.
-- `paket/NN-namn/` – varje paket som en fungerande startsida (mobil först, 390/768/1440 px).
-- `assets/base.css` – gemensam bas. Varje paket styrs av tokens i sin egen `:root` plus en signaturdel längst ner.
-- `assets/app.js` – korg och fraktmätare, flikar, smakguide, presentväljare, katalogfilter, timer, privat/företag. Inget skickas någonstans.
-- `build/` – källan. `data.mjs` är underlaget från dagens sajt, `packages.mjs` de 20 paketen, `build.mjs` mallarna.
+- `index.html` – hela sajten: hero, sortväljare, skillnaden, tre sätt att poppa, butik med filter, present, historia, siffror, återförsäljare, frågor och nyhetsbrev.
+- `assets/site.css` – allt formspråk. Fraunces (display) och Instrument Sans (text).
+- `assets/site.js` – korg med fraktmätare (sparas i webbläsaren), sortväljare, filter, bevakning av slutsålda varor. Inga bibliotek.
+- `assets/img/` – företagets egna produktfoton, frilagda och konverterade till WebP.
 
-## Bygga
-
-```
-node build/build.mjs
-```
-
-Öppna sedan `index.html` direkt i webbläsaren eller servera mappen statiskt.
+Öppna `index.html` direkt i webbläsaren. Inget byggsteg.
 
 ## Underlag
 
-Priser, lagerstatus, fakta och bilder är avlästa från thepoppingcompany.se den 5 december 2026. Bilderna laddas från företagets egen CDN. AI-genererade bilder från dagens sajt används inte. Saknade uppgifter (bolagsform, org.nr, adress, gällande telefonnummer, smakbeskrivningar) är utelämnade, inte påhittade.
+Priser, lagerstatus, fakta och bilder är hämtade från thepoppingcompany.se den 5 december 2026. Bilder, produktnamn och varumärke tillhör The Popping Company. Saknade uppgifter (bolagsform, org.nr, adress, smakbeskrivningar, pris på Outdoor Popper) är utelämnade, inte påhittade. Sidan har `noindex` eftersom den är ett koncept.
 
-Sidorna har `noindex` eftersom de är koncept.
+De tidigare 20 designpaketen finns kvar i git-historiken (commit de4b2bb).

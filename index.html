@@ -3,121 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Popping Company · grov analys och 20 UX-designpaket</title>
-<meta name="description" content="Grov analys av thepoppingcompany.se och 20 färdiga UX-designpaket för en ny sajt.">
+<title>The Popping Company · Seriously good popcorn</title>
+<meta name="description" content="Gourmetpopcorn från familjegårdar, handpackat i egen fabrik. Fem sorter, kryddor gjorda i Sverige och tillbehör för micro, kastrull och öppen eld. Fri frakt över 600 kr.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@500;800&family=Archivo+Narrow:wght@500;600&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Anybody:wdth,wght@75..150,800&family=Space+Grotesk:wght@400;500;700&family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;800&family=Manrope:wght@400;500;700&family=Sora:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&family=Shrikhand&family=Work+Sans:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Gloock&family=Public+Sans:wght@400;500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/overview.css">
+<meta name="theme-color" content="#FBF5E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/img/jar-yellow.webp">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
-<header class="o-head"><div class="o-wrap"><p class="o-label">Elevate Studio · designunderlag · december 2026</p><h1>The Popping Company<br><em>20 UX-designpaket</em></h1><p class="o-lead">Grov analys av thepoppingcompany.se och tjugo genomarbetade riktningar för nästa sajt. Varje paket är en klickbar startsida byggd med företagets egna produktbilder, riktiga priser och riktiga fakta.</p></div></header>
+
+<div class="bar"><div class="marquee" aria-label="Fri frakt över 600 kr. Handpackat i egen fabrik. Kryddor gjorda i Sverige."><div class="marquee-run" aria-hidden="true"><span>Fri frakt över 600 kr</span><span>Handpackat i egen fabrik</span><span>Kryddor gjorda i Sverige</span><span>Familjeodlade kärnor</span><span>Fri frakt över 600 kr</span><span>Handpackat i egen fabrik</span><span>Kryddor gjorda i Sverige</span><span>Familjeodlade kärnor</span></div></div></div>
+
+<header class="head" data-head>
+  <div class="head-in">
+    <nav class="head-l" aria-label="Huvudmeny">
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span><span class="sr">Meny</span></button>
+      <ul class="links">
+        <li><a href="#handla">Handla</a></li>
+        <li><a href="#sorter">Sorterna</a></li>
+        <li><a href="#poppa">Poppa</a></li>
+        <li><a href="#historia">Vår historia</a></li>
+      </ul>
+    </nav>
+    <a class="logo" href="#top" aria-label="The Popping Company, till toppen"><img src="assets/img/logo.png" width="1200" height="159" alt="The Popping Company"></a>
+    <div class="head-r">
+      <a class="hide-m link-u" href="#foretag">Återförsäljare</a>
+      <button class="cart-btn" type="button" data-cart-open aria-controls="drawer" aria-expanded="false">Korg <span class="cart-n" data-count>0</span></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="#handla">Handla</a></li>
+      <li><a href="#sorter">Sorterna</a></li>
+      <li><a href="#poppa">Poppa</a></li>
+      <li><a href="#historia">Vår historia</a></li>
+      <li><a href="#foretag">Återförsäljare</a></li>
+      <li><a href="#fragor">Frågor och svar</a></li>
+    </ul>
+  </div>
+</header>
+
 <main id="main">
-<section class="o-sec"><div class="o-wrap o-grid">
-  <h2 class="o-h2"><span>01</span> Nuläge</h2>
-  <div class="o-cols">
-    <div><h3>Det som fungerar</h3><ul>
-      <li>Starka egna produktfoton: enhetlig ljusgrå studiobakgrund, burkarna känns igen direkt.</li>
-      <li>En tydlig berättelse med riktig dramatik: Shark Tank, 17 ton kärnor, köksbordet i Åre.</li>
-      <li>Bra bevis: 20 000+ kunder, 200+ återförsäljare och fem pressnamn.</li>
-      <li>Sorter med färgnamn (Big Yellow, Red, Blue, White Mini, Perfect Mix) är ett färdigt designsystem som inte används.</li>
-      <li>Återförsäljarsidan har ett tydligt formulär och en konkret leveranslöfte på fyra arbetsdagar.</li>
-    </ul></div>
-    <div><h3>Det som skaver</h3><ul>
-      <li>Startsidan visar mest slutsålda produkter: tre av fyra bästsäljare och tre av fem sorter är märkta Slutsåld.</li>
-      <li>Generiskt Shopify-tema i svart och vitt med Figtree. Inget i formspråket säger popcorn, Åre eller gourmet.</li>
-      <li>Fri frakt över 600 kr syns inte förrän i kassan eller i FAQ, trots att snittpriset på en sort är 89 kr.</li>
-      <li>Motstridiga uppgifter: två olika telefonnummer, och sidfotens länkar till Produkter och Återförsäljare går till andra sidor än menyn.</li>
-      <li>Sorterna saknar beskrivning av smak och användning. Kunden kan inte välja mellan Red och Blue.</li>
-      <li>Synliga språkfel ("vår varumärke", "goutmetresa") och flera AI-genererade bilder bland de riktiga fotona.</li>
-      <li>Kontaktformuläret har bara två ämnen. Företag och presentkort hamnar fel.</li>
-    </ul></div>
-    <div><h3>Möjligheter</h3><ul>
-      <li>Ärlig lagerhantering med Bevaka-knapp i stället för döda kort.</li>
-      <li>Fraktmätare och kilopris som höjer snittordern mot 600 kr.</li>
-      <li>Hjälp att välja: metod, smakguide, presentväljare efter budget.</li>
-      <li>Tillagningen som ingång: micro, kastrull och öppen eld säljer tillbehören.</li>
-      <li>Två ingångar, privat och företag, för att växa återförsäljarnätet.</li>
-    </ul></div>
-  </div>
-</div></section>
 
-<section class="o-sec"><div class="o-wrap">
-  <h2 class="o-h2"><span>02</span> De 20 paketen</h2>
-  <p class="o-note">Varje paket låser typsnitt, palett, navigation, hero, sektionsordning och en egen UX-mekanik. Öppna ett paket för att se och klicka i det. Fraktmätare, filter, guider och formulär fungerar på riktigt i webbläsaren men skickar ingenting.</p>
-  <ol class="pkgs"><li class="pkg"><a href="paket/01-skafferiet/" style="--pbg:#F1EADF;--pink:#241C15;--pacc:#A8503A;--phf:'Fraunces', serif">
-    <span class="pkg-prev"><span class="pkg-n">01</span><span class="pkg-word">Skafferiet</span><span class="pkg-sw"><span style="background:#F1EADF" title="#F1EADF"></span><span style="background:#241C15" title="#241C15"></span><span style="background:#A8503A" title="#A8503A"></span><span style="background:#E9E0D2" title="#E9E0D2"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Svenskt delikatesskafferi. Varma papperstoner, serif med karaktär och innehåll på linjer i stället för kort.</span><span class="pkg-ux"><strong>UX:</strong> Metodväljare högst upp: välj micro, kastrull eller öppen eld och få rätt kärnor och tillbehör direkt.</span><span class="pkg-fit"><strong>Passar:</strong> Bred konsumentsajt med matkänsla.</span><span class="pkg-fonts">Fraunces + Hanken Grotesk</span></span>
-  </a></li><li class="pkg"><a href="paket/02-koksbordet-i-are/" style="--pbg:#F2EFE9;--pink:#1A1A1A;--pacc:#1A1A1A;--phf:'Familjen Grotesk', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">02</span><span class="pkg-word">Köksbordet i Åre</span><span class="pkg-sw"><span style="background:#F2EFE9" title="#F2EFE9"></span><span style="background:#1A1A1A" title="#1A1A1A"></span><span style="background:#1A1A1A" title="#1A1A1A"></span><span style="background:#E8E4DC" title="#E8E4DC"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Nordisk arkitekturbyrå möter familjeberättelse. Asymmetriskt, stora marginaler, ingen accentfärg, kursiv serif i överrader.</span><span class="pkg-ux"><strong>UX:</strong> Berättelsen bär köpet: tidslinjen Frågan, Risken, Idag leder in i grundarens egna favoriter.</span><span class="pkg-fit"><strong>Passar:</strong> Varumärkesbygge, press och investerare.</span><span class="pkg-fonts">Familjen Grotesk + Newsreader</span></span>
-  </a></li><li class="pkg"><a href="paket/03-fargkoden/" style="--pbg:#F4F1EA;--pink:#151412;--pacc:#151412;--phf:'Bricolage Grotesque', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">03</span><span class="pkg-word">Färgkoden</span><span class="pkg-sw"><span style="background:#F4F1EA" title="#F4F1EA"></span><span style="background:#151412" title="#151412"></span><span style="background:#151412" title="#151412"></span><span style="background:#EAE5DA" title="#EAE5DA"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Sorterna heter färger, så sajten är byggd på färgerna. Kärnornas egna nyanser blir navigation, typografin är bred och grafisk.</span><span class="pkg-ux"><strong>UX:</strong> Sortväljare: tryck på en färg och se burken, priset och lagerstatus utan att lämna sidan.</span><span class="pkg-fit"><strong>Passar:</strong> Yngre målgrupp, sociala medier, sortimentet i fokus.</span><span class="pkg-fonts">Bricolage Grotesque + Space Mono</span></span>
-  </a></li><li class="pkg"><a href="paket/04-biokvallen/" style="--pbg:#121015;--pink:#EDE8DF;--pacc:#F2C14E;--phf:'Bebas Neue', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">04</span><span class="pkg-word">Biokvällen</span><span class="pkg-sw"><span style="background:#121015" title="#121015"></span><span style="background:#EDE8DF" title="#EDE8DF"></span><span style="background:#F2C14E" title="#F2C14E"></span><span style="background:#ECE8E1" title="#ECE8E1"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Mörk salong, smörgult ljus. Hög smal rubrik, bilder som går ut i kanten, allt säljer filmkvällen.</span><span class="pkg-ux"><strong>UX:</strong> Bygg filmkvällen: välj sort, krydda och popper och se live hur långt det är kvar till fri frakt.</span><span class="pkg-fit"><strong>Passar:</strong> Kampanjsajt för helger, högtider och presentperioder.</span><span class="pkg-fonts">Bebas Neue + Inter Tight</span></span>
-  </a></li><li class="pkg"><a href="paket/05-fraktmataren/" style="--pbg:#F4F6F7;--pink:#1C2024;--pacc:#0B5FFF;--phf:'IBM Plex Sans', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">05</span><span class="pkg-word">Fraktmätaren</span><span class="pkg-sw"><span style="background:#F4F6F7" title="#F4F6F7"></span><span style="background:#1C2024" title="#1C2024"></span><span style="background:#0B5FFF" title="#0B5FFF"></span><span style="background:#E9EDEF" title="#E9EDEF"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Teknisk precision. Ritningsrutnät, allt vänsterställt mot en axel, data i mono och priser per kilo.</span><span class="pkg-ux"><strong>UX:</strong> Fraktmätare i menyraden och en sortimentstabell med kilopris, så att kunden fyller korgen till 600 kr på en minut.</span><span class="pkg-fit"><strong>Passar:</strong> Konvertering och snittorder. Bäst för återkommande köpare.</span><span class="pkg-fonts">IBM Plex Sans + IBM Plex Mono</span></span>
-  </a></li><li class="pkg"><a href="paket/06-oppen-eld/" style="--pbg:#1C2820;--pink:#EEE9DE;--pacc:#E8672A;--phf:'Archivo', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">06</span><span class="pkg-word">Öppen eld</span><span class="pkg-sw"><span style="background:#1C2820" title="#1C2820"></span><span style="background:#EEE9DE" title="#EEE9DE"></span><span style="background:#E8672A" title="#E8672A"></span><span style="background:#EAE6DD" title="#EAE6DD"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Fjäll, skog och glöd. Mörkgrön botten, glödorange som enda accent, kondenserad sans i versaler.</span><span class="pkg-ux"><strong>UX:</strong> Tillagning som ingång: metoderna är flikar med öppen eld först, och varje flik visar exakt vad man behöver köpa.</span><span class="pkg-fit"><strong>Passar:</strong> Friluft, stugliv och Outdoor Popper som hjälteprodukt.</span><span class="pkg-fonts">Archivo + Archivo Narrow</span></span>
-  </a></li><li class="pkg"><a href="paket/07-journalen/" style="--pbg:#FBFAF7;--pink:#141414;--pacc:#B3001B;--phf:'Instrument Serif', serif">
-    <span class="pkg-prev"><span class="pkg-n">07</span><span class="pkg-word">Journalen</span><span class="pkg-sw"><span style="background:#FBFAF7" title="#FBFAF7"></span><span style="background:#141414" title="#141414"></span><span style="background:#B3001B" title="#B3001B"></span><span style="background:#F1EFEA" title="#F1EFEA"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Redaktionellt matmagasin. Stor serif, tvåspaltig brödtext, utdragna citat och bildsviter.</span><span class="pkg-ux"><strong>UX:</strong> Recept först: journalen leder till sorterna, varje recept har en köpbar ingredienslista.</span><span class="pkg-fit"><strong>Passar:</strong> SEO, innehållsmarknadsföring och nyhetsbrev.</span><span class="pkg-fonts">Instrument Serif + Inter Tight</span></span>
-  </a></li><li class="pkg"><a href="paket/08-grossisten/" style="--pbg:#FFFFFF;--pink:#0E2338;--pacc:#C9A227;--phf:'Libre Franklin', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">08</span><span class="pkg-word">Grossisten</span><span class="pkg-sw"><span style="background:#FFFFFF" title="#FFFFFF"></span><span style="background:#0E2338" title="#0E2338"></span><span style="background:#C9A227" title="#C9A227"></span><span style="background:#F1F2F4" title="#F1F2F4"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Koncernnivå. Marinblått, mässing, strikt tolv kolumner och förtroendeuppgifter som får riktig plats.</span><span class="pkg-ux"><strong>UX:</strong> Två ingångar redan i menyn: Privat och Företag. Företag byter hela sidan till återförsäljarflödet med ansökan i tre steg.</span><span class="pkg-fit"><strong>Passar:</strong> Tillväxt via butiker, kaféer och biografer.</span><span class="pkg-fonts">Libre Franklin + Source Serif 4</span></span>
-  </a></li><li class="pkg"><a href="paket/09-gavobordet/" style="--pbg:#F5F0E6;--pink:#1F2A22;--pacc:#213A2C;--phf:'DM Serif Display', serif">
-    <span class="pkg-prev"><span class="pkg-n">09</span><span class="pkg-word">Gåvobordet</span><span class="pkg-sw"><span style="background:#F5F0E6" title="#F5F0E6"></span><span style="background:#1F2A22" title="#1F2A22"></span><span style="background:#213A2C" title="#213A2C"></span><span style="background:#ECE5D6" title="#ECE5D6"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Presentbutik i mörkgrönt och papper. Klassisk display-serif, generös luft, presentasken som hjälte.</span><span class="pkg-ux"><strong>UX:</strong> Presentväljare efter budget: 159, 399, 450 eller 600 kr. Ett tryck visar vad som ryms och vad som finns i lager.</span><span class="pkg-fit"><strong>Passar:</strong> Jul, fars dag, företagsgåvor.</span><span class="pkg-fonts">DM Serif Display + DM Sans</span></span>
-  </a></li><li class="pkg"><a href="paket/10-rutnatet/" style="--pbg:#F2F2F0;--pink:#0D0D0D;--pacc:#3D5AFE;--phf:'Anybody', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">10</span><span class="pkg-word">Rutnätet</span><span class="pkg-sw"><span style="background:#F2F2F0" title="#F2F2F0"></span><span style="background:#0D0D0D" title="#0D0D0D"></span><span style="background:#3D5AFE" title="#3D5AFE"></span><span style="background:#F2F2F0" title="#F2F2F0"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Brutalistiskt rutnät. Synliga cellkanter, förskjutna sektioner och ett löpande band med sorterna.</span><span class="pkg-ux"><strong>UX:</strong> Hela sortimentet i ett rutnät där varje cell är köpbar direkt. Inga mellansteg mellan startsida och korg.</span><span class="pkg-fit"><strong>Passar:</strong> Varumärke som vill sticka ut i designkretsar.</span><span class="pkg-fonts">Anybody + Space Grotesk</span></span>
-  </a></li><li class="pkg"><a href="paket/11-kryddbaren/" style="--pbg:#F6F1E7;--pink:#2B1D14;--pacc:#B5400F;--phf:'Young Serif', serif">
-    <span class="pkg-prev"><span class="pkg-n">11</span><span class="pkg-word">Kryddbaren</span><span class="pkg-sw"><span style="background:#F6F1E7" title="#F6F1E7"></span><span style="background:#2B1D14" title="#2B1D14"></span><span style="background:#B5400F" title="#B5400F"></span><span style="background:#EEE6D6" title="#EEE6D6"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Kryddhylla och kopparkastrull. Rund, vänlig serif, paprikaröd accent och varma närbilder.</span><span class="pkg-ux"><strong>UX:</strong> Matcha kärna och krydda: välj en sort och en krydda, se paret som en färdig kombination med totalpris.</span><span class="pkg-fit"><strong>Passar:</strong> Merförsäljning av kryddor och tillbehör.</span><span class="pkg-fonts">Young Serif + Instrument Sans</span></span>
-  </a></li><li class="pkg"><a href="paket/12-smakguiden/" style="--pbg:#FFF4D6;--pink:#1B1A17;--pacc:#1B1A17;--phf:'Syne', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">12</span><span class="pkg-word">Smakguiden</span><span class="pkg-sw"><span style="background:#FFF4D6" title="#FFF4D6"></span><span style="background:#1B1A17" title="#1B1A17"></span><span style="background:#1B1A17" title="#1B1A17"></span><span style="background:#F7E9C2" title="#F7E9C2"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Lekfull men stram. Bred display-grotesk, smörgul botten och frågor i stället för kategorier.</span><span class="pkg-ux"><strong>UX:</strong> Tre frågor i heron (hur poppar ni, för vem, budget) som slutar i ett konkret förslag med köpknapp.</span><span class="pkg-fit"><strong>Passar:</strong> Nya besökare som inte vet skillnaden på sorterna.</span><span class="pkg-fonts">Syne + Manrope</span></span>
-  </a></li><li class="pkg"><a href="paket/13-mikrolabbet/" style="--pbg:#ECEEEC;--pink:#151816;--pacc:#E8501A;--phf:'Sora', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">13</span><span class="pkg-word">Mikrolabbet</span><span class="pkg-sw"><span style="background:#ECEEEC" title="#ECEEEC"></span><span style="background:#151816" title="#151816"></span><span style="background:#E8501A" title="#E8501A"></span><span style="background:#F7F7F5" title="#F7F7F5"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Produktlabb. Kall grå botten, mono för mått och tider, signalorange på knappar.</span><span class="pkg-ux"><strong>UX:</strong> En riktig tretimerstimer: tryck och se Micropoppern göra jobbet på tre minuter, med starterkitet bredvid.</span><span class="pkg-fit"><strong>Passar:</strong> Lansering av tillbehör och micropopcorn.</span><span class="pkg-fonts">Sora + JetBrains Mono</span></span>
-  </a></li><li class="pkg"><a href="paket/14-nordisk-tystnad/" style="--pbg:#F6F6F4;--pink:#1E1E1C;--pacc:#1E1E1C;--phf:'Hanken Grotesk', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">14</span><span class="pkg-word">Nordisk tystnad</span><span class="pkg-sw"><span style="background:#F6F6F4" title="#F6F6F4"></span><span style="background:#1E1E1C" title="#1E1E1C"></span><span style="background:#1E1E1C" title="#1E1E1C"></span><span style="background:#F4F4F2" title="#F4F4F2"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Galleri. Nästan vitt, ingen accent, produktbilderna stora och ensamma, text i små lugna block.</span><span class="pkg-ux"><strong>UX:</strong> Färre val per skärm: en produkt i taget i full bredd, med köp och lagerstatus på samma rad.</span><span class="pkg-fit"><strong>Passar:</strong> Premiumposition och designbutiker som återförsäljare.</span><span class="pkg-fonts">Hanken Grotesk + Cormorant Garamond</span></span>
-  </a></li><li class="pkg"><a href="paket/15-kiosken/" style="--pbg:#F4E9D8;--pink:#2A1512;--pacc:#B8102B;--phf:'Shrikhand', serif">
-    <span class="pkg-prev"><span class="pkg-n">15</span><span class="pkg-word">Kiosken</span><span class="pkg-sw"><span style="background:#F4E9D8" title="#F4E9D8"></span><span style="background:#2A1512" title="#2A1512"></span><span style="background:#B8102B" title="#B8102B"></span><span style="background:#EADBC3" title="#EADBC3"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Biografkiosk från förr. Retroskrift, krämrött, menytavla med punktlinjer mellan namn och pris.</span><span class="pkg-ux"><strong>UX:</strong> Hela sortimentet som en menytavla: läsbart på tre sekunder, varje rad går att lägga i korgen.</span><span class="pkg-fit"><strong>Passar:</strong> Biografer och evenemang som partner, nostalgikampanjer.</span><span class="pkg-fonts">Shrikhand + Work Sans</span></span>
-  </a></li><li class="pkg"><a href="paket/16-tummen/" style="--pbg:#F7F7F4;--pink:#141414;--pacc:#E05A00;--phf:'Schibsted Grotesk', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">16</span><span class="pkg-word">Tummen</span><span class="pkg-sw"><span style="background:#F7F7F4" title="#F7F7F4"></span><span style="background:#141414" title="#141414"></span><span style="background:#E05A00" title="#E05A00"></span><span style="background:#EDEDEA" title="#EDEDEA"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Mobil först på riktigt. Butiken beter sig som en app: chips, svepbara rader och snabbköp med ett tryck.</span><span class="pkg-ux"><strong>UX:</strong> Kategorichips under rubriken, svepbara produktrader och snabbköp som uppdaterar fraktmätaren direkt.</span><span class="pkg-fit"><strong>Passar:</strong> Trafik från Instagram och YouTube, där nästan allt är mobil.</span><span class="pkg-fonts">Schibsted Grotesk</span></span>
-  </a></li><li class="pkg"><a href="paket/17-fabriken/" style="--pbg:#F7F6F3;--pink:#111311;--pacc:#E8490F;--phf:'Barlow Condensed', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">17</span><span class="pkg-word">Fabriken</span><span class="pkg-sw"><span style="background:#F7F6F3" title="#F7F6F3"></span><span style="background:#111311" title="#111311"></span><span style="background:#E8490F" title="#E8490F"></span><span style="background:#ECEAE5" title="#ECEAE5"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Industriell rapport. Numrerade sektioner, hårlinjer, faktarader och dokumentära bilder från lagret.</span><span class="pkg-ux"><strong>UX:</strong> Från gård till skål i fyra steg, med lagret och de 17 tonnen som bevis på riktig tillverkning.</span><span class="pkg-fit"><strong>Passar:</strong> Transparens och kvalitetsargument, även mot handeln.</span><span class="pkg-fonts">Barlow Condensed + Barlow</span></span>
-  </a></li><li class="pkg"><a href="paket/18-pressrummet/" style="--pbg:#EDEAE4;--pink:#161513;--pacc:#1F5E3B;--phf:'Gloock', serif">
-    <span class="pkg-prev"><span class="pkg-n">18</span><span class="pkg-word">Pressrummet</span><span class="pkg-sw"><span style="background:#EDEAE4" title="#EDEAE4"></span><span style="background:#161513" title="#161513"></span><span style="background:#1F5E3B" title="#1F5E3B"></span><span style="background:#E3DFD6" title="#E3DFD6"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Tidningssida. Kraftig serif, smal textkolumn, pressnamnen i en lodrät list och skogsgrön accent.</span><span class="pkg-ux"><strong>UX:</strong> Förtroende före försäljning: siffror, press och köpvillkor syns innan första produkten.</span><span class="pkg-fit"><strong>Passar:</strong> Förstagångsköpare som tvekar.</span><span class="pkg-fonts">Gloock + Public Sans</span></span>
-  </a></li><li class="pkg"><a href="paket/19-sortimentet/" style="--pbg:#FAFAF9;--pink:#111110;--pacc:#C2182F;--phf:'Geist', sans-serif">
-    <span class="pkg-prev"><span class="pkg-n">19</span><span class="pkg-word">Sortimentet</span><span class="pkg-sw"><span style="background:#FAFAF9" title="#FAFAF9"></span><span style="background:#111110" title="#111110"></span><span style="background:#C2182F" title="#C2182F"></span><span style="background:#F2F2F0" title="#F2F2F0"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Katalog. Neutral grotesk, tät och tydlig, filter alltid synliga och slutsålt hanterat ärligt.</span><span class="pkg-ux"><strong>UX:</strong> Filter för kategori och lager, sortering på pris, och Bevaka-knapp på slutsålda varor i stället för döda kort.</span><span class="pkg-fit"><strong>Passar:</strong> Löser dagens problem med många slutsålda produkter på startsidan.</span><span class="pkg-fonts">Geist + Geist Mono</span></span>
-  </a></li><li class="pkg"><a href="paket/20-familjeforetaget/" style="--pbg:#FFFDF8;--pink:#1D1B16;--pacc:#2F5D50;--phf:'Literata', serif">
-    <span class="pkg-prev"><span class="pkg-n">20</span><span class="pkg-word">Familjeföretaget</span><span class="pkg-sw"><span style="background:#FFFDF8" title="#FFFDF8"></span><span style="background:#1D1B16" title="#1D1B16"></span><span style="background:#2F5D50" title="#2F5D50"></span><span style="background:#F3EFE6" title="#F3EFE6"></span></span></span>
-    <span class="pkg-body"><span class="pkg-dir">Varm och personlig. Behåller dagens Figtree som igenkänning, med litterär serif och djupt tallgrönt.</span><span class="pkg-ux"><strong>UX:</strong> Människorna först och svaren direkt: vanliga frågor och kontakt ligger högt, inte gömda i sidfoten.</span><span class="pkg-fit"><strong>Passar:</strong> Kundtjänstlast ner, förtroende upp. Minsta steget från dagens sajt.</span><span class="pkg-fonts">Literata + Figtree</span></span>
-  </a></li></ol>
-</div></section>
-
-<section class="o-sec"><div class="o-wrap o-grid">
-  <h2 class="o-h2"><span>03</span> Gemensamt för alla paket</h2>
-  <div class="o-cols">
-    <div><h3>Innehåll</h3><ul><li>Bara riktiga uppgifter från dagens sajt. Det som saknas är utelämnat.</li><li>Egna produktfoton från företagets CDN. AI-bilderna från dagens sajt används inte.</li><li>Lagerstatus som den såg ut vid avläsningen den 5 december 2026.</li></ul></div>
-    <div><h3>Teknik</h3><ul><li>Statisk HTML, en gemensam CSS och ett litet skript utan bibliotek.</li><li>Mobil först, testad i 390, 768 och 1440 px.</li><li>Tangentbordsnavigering, synlig fokusring och stillastående sida vid reducerad rörelse.</li></ul></div>
-    <div><h3>Saknas från kunden</h3><ul><li>Bolagsform och org.nr.</li><li>Postadress.</li><li>Vilket telefonnummer som gäller (070-538 01 59 eller 070-685 59 59).</li><li>Smakbeskrivningar per sort.</li><li>Pris på Outdoor Popper och lagerstatus för 1 kg-påsar och kryddor.</li><li>Logga som vektorfil.</li></ul></div>
+<!-- HERO -->
+<section class="hero" id="top">
+  <h1 class="hero-h"><span class="l1">Seriously</span> <span class="l2">good</span> <span class="l3"><em>popcorn.</em></span></h1>
+  <div class="jars" aria-hidden="true">
+    <img class="jar j1" src="assets/img/jar-red.webp" width="650" height="1142" alt="">
+    <img class="jar j2" src="assets/img/jar-white.webp" width="652" height="1153" alt="">
+    <img class="jar j3" src="assets/img/jar-yellow.webp" width="653" height="1163" alt="" fetchpriority="high">
+    <img class="jar j4" src="assets/img/jar-mix.webp" width="650" height="1152" alt="">
+    <img class="jar j5" src="assets/img/jar-blue.webp" width="644" height="1147" alt="">
   </div>
-</div></section>
+  <div class="hero-foot">
+    <p class="hero-p">Ett av världens äldsta snacks, gjort som om det vore nytt. Familjeodlade kärnor, handpackade i vår egen fabrik.</p>
+    <div class="hero-cta"><a class="btn" href="#sorter">Hitta din sort</a><a class="btn btn-ghost" href="#handla">Handla allt</a></div>
+  </div>
+  <div class="sticker" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#circ">Nöjda kunder · Nöjda kunder · Nöjda kunder ·</textPath></text></svg>
+    <span>20 000+</span>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press" aria-label="Omskrivet i">
+  <p class="press-k">Omskrivet i</p>
+  <ul><li>Breakit</li><li>Dagens Industri</li><li>Ehandel.se</li><li>Svenskt Näringsliv</li><li>EU-Startups</li></ul>
+</section>
+
+<!-- SORTERNA -->
+<section class="sorts" id="sorter" data-sorts style="--c:#F2B21B;--t:#2A1A05">
+  <div class="sorts-in">
+    <div class="sorts-text">
+      <p class="eyebrow"><span data-sort-i>01</span> / 05 · Sorterna</p>
+      <h2 class="sorts-name" data-sort-name>Big Yellow</h2>
+      <p class="sorts-meta">380 g gourmetkärnor · Familjeodlat · Icke-GMO</p>
+      <div class="sorts-buy">
+        <span class="sorts-price" data-sort-price>89 kr</span>
+        <span class="sorts-stock" data-sort-stock>I lager</span>
+      </div>
+      <div class="sorts-actions">
+        <button class="btn btn-ink" type="button" data-sort-add>Lägg i korgen</button>
+        <span class="sorts-kg" data-sort-kg>Finns även i 1 kg för 160 kr</span>
+      </div>
+    </div>
+    <div class="sorts-stage">
+      <span class="sorts-ghost" data-sort-ghost aria-hidden="true">Yellow</span>
+      <img class="sorts-jar" data-sort-img src="assets/img/jar-yellow.webp" width="653" height="1163" alt="Burk med Big Yellow popcornkärnor">
+    </div>
+  </div>
+  <div class="sorts-tabs" role="tablist" aria-label="Välj sort">
+    <button role="tab" type="button" aria-selected="true" data-sort="yellow" style="--d:#F2B21B"><i></i>Big Yellow</button>
+    <button role="tab" type="button" aria-selected="false" data-sort="mix" style="--d:#E0672E"><i></i>Perfect Mix</button>
+    <button role="tab" type="button" aria-selected="false" data-sort="red" style="--d:#7E1A2B"><i></i>Red</button>
+    <button role="tab" type="button" aria-selected="false" data-sort="blue" style="--d:#23314C"><i></i>Blue</button>
+    <button role="tab" type="button" aria-selected="false" data-sort="white" style="--d:#EFE4C8"><i></i>White Mini</button>
+  </div>
+</section>
+
+<!-- SKILLNADEN -->
+<section class="diff">
+  <div class="diff-img"><img src="assets/img/tex-yellow.webp" srcset="assets/img/tex-yellow-s.webp 800w, assets/img/tex-yellow.webp 1600w" sizes="(min-width: 960px) 50vw, 100vw" width="1600" height="2001" alt="Burk med Big Yellow liggande i en bädd av gula popcornkärnor" loading="lazy"></div>
+  <div class="diff-text">
+    <h2 class="h2">Det är skillnad på popcorn <em>och popcorn.</em></h2>
+    <ol class="diff-list">
+      <li><span class="n">01</span><div><h3>Odlat med omsorg</h3><p>Kärnorna kommer från familjegårdar i USA och Europa. Icke-GMO, inga tillsatser och till största delen ekologiskt.</p></div></li>
+      <li><span class="n">02</span><div><h3>Mindre skal, mer smak</h3><p>Gourmetsorter utvalda för smaken. Sorteras och handpackas i små batcher i vår egen fabrik.</p></div></li>
+      <li><span class="n">03</span><div><h3>Ett snacks att må bra av</h3><p>Fullkorn och rikt på fiber. Kryddorna gör vi i Sverige.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- POPPA -->
+<section class="pop" id="poppa">
+  <header class="sec-head"><p class="eyebrow">Tre sätt att poppa</p><h2 class="h2">Micro, kastrull <em>eller eld.</em></h2></header>
+  <div class="pop-grid">
+    <article class="pop-card pc-1">
+      <p class="eyebrow">01 · Micro</p>
+      <h3>Tre minuter i micron.</h3>
+      <p>Kärnor i Micropoppern, lock på och in i micron. Inga påsar, bara kärnor.</p>
+      <img src="assets/img/popper.webp" width="1000" height="681" alt="Svart Micropopper i silikon" loading="lazy">
+      <div class="pc-foot"><span>Micropopper <s>279 kr</s> 210 kr</span><button class="btn btn-sm btn-ghost" type="button" data-watch aria-pressed="false">Bevaka</button></div>
+    </article>
+    <article class="pop-card pc-2">
+      <p class="eyebrow">02 · Kastrull</p>
+      <h3>Klassiskt i kastrull.</h3>
+      <p>Lite olja, ett lager kärnor, lock på. Skaka när det börjar poppa. Krydda direkt så fastnar det.</p>
+      <img src="assets/img/spices.webp" width="656" height="1000" alt="Tre kryddburkar: Sourcream & Chives, Chili Cheese och Popcornsalt" loading="lazy">
+      <div class="pc-foot"><span>Popcornsalt 60 kr</span><button class="btn btn-sm btn-ink" type="button" data-add="salt">Lägg i korgen</button></div>
+    </article>
+    <article class="pop-card pc-3">
+      <p class="eyebrow">03 · Öppen eld</p>
+      <h3>Över öppen eld.</h3>
+      <p>Outdoor Poppern har långt trähandtag och tål glöd. För eldstaden, grillen och fjällstugan.</p>
+      <img src="assets/img/outdoor.webp" width="1000" height="784" alt="Outdoor Popper med långt trähandtag och kartong" loading="lazy">
+      <div class="pc-foot"><span>Outdoor Popper</span><a class="btn btn-sm btn-cream" href="https://thepoppingcompany.se/collections/tillbehor">Se pris</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- HANDLA -->
+<section class="shop" id="handla">
+  <header class="sec-head sec-head-row">
+    <div><p class="eyebrow">Handla</p><h2 class="h2">Hela <em>skafferiet.</em></h2></div>
+    <div class="chips" role="group" aria-label="Filtrera">
+      <button type="button" aria-pressed="true" data-f="alla">Alla</button>
+      <button type="button" aria-pressed="false" data-f="Sorter">Sorter</button>
+      <button type="button" aria-pressed="false" data-f="Kits">Kits</button>
+      <button type="button" aria-pressed="false" data-f="Kryddor">Kryddor</button>
+      <button type="button" aria-pressed="false" data-f="Tillbehör">Tillbehör</button>
+    </div>
+  </header>
+  <div class="grid" data-grid></div>
+  <p class="shop-note"><label class="toggle"><input type="checkbox" data-instock> Visa bara det som finns i lager</label></p>
+</section>
+
+<!-- PRESENT -->
+<section class="gift">
+  <div class="gift-img"><img src="assets/img/christmas.webp" width="1000" height="691" alt="The Christmas Selection: presentask med tre burkar och två kryddor" loading="lazy"></div>
+  <div class="gift-text">
+    <p class="eyebrow">Presenten i år</p>
+    <h2 class="h2">The Christmas <em>Selection.</em></h2>
+    <p>Tre gourmetsorter och två kryddor i en ask som är färdig att slå in. För den som har allt, utom riktigt bra popcorn.</p>
+    <div class="gift-buy"><span class="price-xl">450 kr</span><button class="btn btn-ink" type="button" data-add="christmas">Lägg i korgen</button></div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="story" id="historia">
+  <div class="story-head">
+    <p class="eyebrow">Vår historia</p>
+    <h2 class="story-big">17 ton<br><em>kärnor.</em></h2>
+    <p class="story-lead">Så stor var minsta ordern från familjefarmen i USA. En hel container. Vi tog risken och poppade igång vid köksbordet i Åre.</p>
+  </div>
+  <div class="story-photos">
+    <figure class="ph ph-1"><img src="assets/img/family-s.webp" width="800" height="1065" alt="Två personer i The Popping Company-tröja framför popcornmaskinen" loading="lazy"><figcaption>Familjen bakom bolaget</figcaption></figure>
+    <figure class="ph ph-2"><img src="assets/img/warehouse-s.webp" width="800" height="959" alt="Lagret med pallar av säckar med popcornkärnor" loading="lazy"><figcaption>Lagret</figcaption></figure>
+  </div>
+  <ol class="chapters">
+    <li><span class="eyebrow">Frågan</span><h3>Ett avsnitt av Shark Tank.</h3><p>En kväll dök mini-popcorn upp i ett avsnitt. Nyfikenheten väcktes och en värld av popcorn vi inte visste fanns öppnade sig.</p></li>
+    <li><span class="eyebrow">Risken</span><h3>En hel container.</h3><p>En familjefarm som odlat gourmetpopcorn i fyra generationer. Minsta order: 17 ton kärnor.</p></li>
+    <li><span class="eyebrow">Idag</span><h3>Fortfarande vid köksbordet.</h3><p>Hela familjen var med från start. Idag driver äldste sonen Cliff bolaget vidare som vd.</p></li>
+  </ol>
+</section>
+
+<!-- SIFFROR -->
+<section class="stats" aria-label="I siffror">
+  <div><strong>20 000+</strong><span>nöjda kunder</span></div>
+  <div><strong>200+</strong><span>återförsäljare</span></div>
+  <div><strong>4</strong><span>arbetsdagar från order till hylla</span></div>
+  <div><strong>17 ton</strong><span>kärnor i första ordern</span></div>
+</section>
+
+<!-- FÖRETAG -->
+<section class="b2b" id="foretag">
+  <div class="b2b-text">
+    <p class="eyebrow">För butiker, kaféer och biografer</p>
+    <h2 class="h2">Sälj seriously good popcorn <em>i er butik.</em></h2>
+    <p>Gårdsbutiker, blomsterbutiker, inredningsbutiker, delikatessbutiker, kaféer och biografer säljer redan våra kärnor. Direktkontakt utan mellanhänder och fyra arbetsdagar från order till hylla.</p>
+    <ol class="steps"><li><b>1</b>Ansök</li><li><b>2</b>Vi skickar sortiment, priser och villkor</li><li><b>3</b>Första leveransen</li></ol>
+    <div class="b2b-cta"><a class="btn btn-cream" href="https://thepoppingcompany.se/pages/bli-aterforsaljare">Ansök som återförsäljare</a><a class="link-u" href="mailto:order@thepoppingcompany.se">order@thepoppingcompany.se</a></div>
+  </div>
+  <div class="b2b-img"><img src="assets/img/founders.webp" width="1000" height="571" alt="The Founder’s Favorites med burkar, krydda, oljespray och popper" loading="lazy"></div>
+</section>
+
+<!-- FRÅGOR + NYHETSBREV -->
+<section class="faq" id="fragor">
+  <div>
+    <p class="eyebrow">Frågor och svar</p>
+    <h2 class="h2">Bra att <em>veta.</em></h2>
+    <div class="acc">
+      <details><summary>När får jag fri frakt?</summary><p>Vid beställningar över 600 kr. Mindre ordrar har en fraktavgift som visas i kassan.</p></details>
+      <details><summary>Skickar ni utanför Sverige?</summary><p>Nej, just nu levererar vi bara inom Sverige.</p></details>
+      <details><summary>Kan jag ångra mitt köp?</summary><p>Ja, ni har 14 dagars ångerrätt.</p></details>
+      <details><summary>Måste jag skapa ett konto?</summary><p>Nej, det går att handla som gäst.</p></details>
+      <details><summary>Säljer ni presentkort?</summary><p>Ja. Mejla <a href="mailto:support@thepoppingcompany.se">support@thepoppingcompany.se</a> så ordnar vi det.</p></details>
+    </div>
+  </div>
+  <aside class="news">
+    <img src="assets/img/jar-mix-s.webp" width="282" height="500" alt="" loading="lazy" aria-hidden="true">
+    <p class="eyebrow">Följ resan</p>
+    <h2 class="h3">Nya sorter, recept och kits. Först till er.</h2>
+    <form class="news-f" data-news>
+      <label class="sr" for="nl">E-post</label>
+      <input id="nl" type="email" required placeholder="din@epost.se" autocomplete="email">
+      <button class="btn btn-ink" type="submit">Prenumerera</button>
+    </form>
+    <p class="news-ok" data-news-ok hidden>Tack. Ni står på listan.</p>
+  </aside>
+</section>
+
 </main>
-<footer class="o-foot"><div class="o-wrap">Designkoncept framtaget av Elevate Studio. Varumärke, bilder och produktnamn tillhör The Popping Company.</div></footer>
+
+<footer class="foot">
+  <p class="foot-big" aria-hidden="true">Seriously <em>good.</em></p>
+  <div class="foot-cols">
+    <div><img class="foot-logo" src="assets/img/logo.png" width="1200" height="159" alt="The Popping Company"></div>
+    <div><p class="eyebrow">Handla</p><ul><li><a href="https://thepoppingcompany.se/collections/singelprodukter">Sorter</a></li><li><a href="https://thepoppingcompany.se/collections/kits">Kits</a></li><li><a href="https://thepoppingcompany.se/collections/kryddor">Kryddor</a></li><li><a href="https://thepoppingcompany.se/collections/tillbehor">Tillbehör</a></li></ul></div>
+    <div><p class="eyebrow">Företaget</p><ul><li><a href="https://thepoppingcompany.se/pages/om-oss">Om oss</a></li><li><a href="https://thepoppingcompany.se/pages/bli-aterforsaljare">Bli återförsäljare</a></li><li><a href="https://thepoppingcompany.se/blogs/popcorn-bloggen">Journalen</a></li></ul></div>
+    <div><p class="eyebrow">Kontakt</p><ul><li><a href="mailto:support@thepoppingcompany.se">support@thepoppingcompany.se</a></li><li>Vardagar 9–17</li><li><a href="https://www.instagram.com/thepoppingcompany">Instagram</a> · <a href="https://www.youtube.com/@CliffAngland">YouTube</a></li></ul></div>
+    <div><p class="eyebrow">Köpvillkor</p><ul><li>Fri frakt över 600 kr</li><li>14 dagars ångerrätt</li><li>Leverans inom Sverige</li><li><a href="https://thepoppingcompany.se/policies/privacy-policy">Integritetspolicy</a></li></ul></div>
+  </div>
+</footer>
+
+<!-- KORG -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="drawer" id="drawer" aria-label="Varukorg" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head"><h2>Korgen</h2><button class="x" type="button" data-cart-close aria-label="Stäng korgen">×</button></div>
+  <div class="meter"><p data-meter-t>600 kr kvar till fri frakt</p><div class="meter-bar"><span data-meter-bar></span></div></div>
+  <ul class="lines" data-lines></ul>
+  <p class="empty" data-empty>Korgen är tom. Börja med en sort.</p>
+  <div class="drawer-foot"><div class="sum"><span>Summa</span><strong data-sum>0 kr</strong></div><a class="btn btn-ink btn-block" href="https://thepoppingcompany.se/cart">Till kassan</a><p class="fine">Konceptsajt. Korgen sparas bara i den här webbläsaren.</p></div>
+</aside>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
