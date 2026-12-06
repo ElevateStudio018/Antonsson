@@ -97,7 +97,7 @@ def sortkey(p):
         if p['n'].startswith(n): return k
 # Ungefärlig poppad storlek i förhållande till varandra, enligt butikens egna sorttexter
 SIZE = [('yellow', 1.0, 'störst'), ('red', .8, 'medelstor'), ('blue', .7, 'medium, ofta mindre'), ('white', .52, 'hälften så stora'), ('mix', None, 'stora och små')]
-PUFF = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 31a7 7 0 0 1-3-12a8 8 0 0 1 9-10a8 8 0 0 1 12 0a8 8 0 0 1 6 12a7 7 0 0 1-5 10a7 7 0 0 1-10 2a7 7 0 0 1-9-2z"/><path class="pf-l" d="M15 20q3 3 6 0M22 26q3 2 5-1"/></svg>'
+PUFF = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg>'
 def sizes(active):
     lis = ''
     for k, s, word in SIZE:
@@ -133,6 +133,7 @@ def alt_for(p):
     return None, None
 
 def dot(p):
+    return ''
     k = sortkey(p)
     return f'<i class="sd" style="--sc:{SORTCOL[k][1]}" aria-hidden="true"></i>' if k else ''
 
@@ -326,8 +327,9 @@ def qopt(name, val, title, sub, col=None):
     return (f'<label class="qo"><input type="radio" name="{name}" value="{val}" required>'
             f'<span class="qo-b">{sw}<b>{e(title)}</b><small>{e(sub)}</small></span></label>')
 C_ = lambda k: SORTCOL[k][1]
-QUIZ = f"""<section class="quiz rv" id="hitta" aria-labelledby="quiz-h">
+QUIZ = f"""<dialog class="qd" id="hitta" aria-labelledby="quiz-h">
   <div class="quiz-in">
+    <button class="x qd-x" type="button" data-quiz-close aria-label="Stäng">×</button>
     <header class="quiz-head"><p class="kick">Hitta er sort</p><h2 id="quiz-h">Er popcornkväll på tre klick</h2><p>Svara på tre frågor, så sätter vi ihop sort, krydda och rätt redskap.</p></header>
     <form class="qz" data-quiz novalidate>
       <fieldset class="qs" data-step="0"><legend><span class="qs-n">Fråga 1 av 3</span>Vad är viktigast i skålen?</legend><div class="qopts">
@@ -344,32 +346,20 @@ QUIZ = f"""<section class="quiz rv" id="hitta" aria-labelledby="quiz-h">
       <noscript><p>Testet behöver JavaScript. <a href="{curl('sorter')}">Se alla sorter</a>.</p></noscript>
     </form>
   </div>
-</section>"""
+</dialog>"""
 
 # ---------- Poppskolan: butikens egna guider och recept ----------
 mp = by['micropopper']; salt = by['utan-namn-23mars_07-44']
 BLOG = 'https://thepoppingcompany.se/blogs/popcorn-bloggen/'
 saltbtn = (f'<button class="btn btn-r" type="button" data-add="{salt["id"]}">Köp Popcornsalt, {kr(salt["p"])}</button>' if salt['av'] else '')
 SCHOOL = f'''<section class="school rv" id="poppskolan" aria-labelledby="school-h">
-  <header class="school-head"><p class="kick">Poppskolan</p><h2 id="school-h">Tre sätt att poppa</h2><p>Samma kärnor, tre metoder. Välj efter tillfälle.</p></header>
+  <header class="school-head"><p class="kick">Poppskolan</p><h2 id="school-h">Tre sätt att poppa</h2></header>
   <ol class="methods">
-    <li class="m m-pot"><span class="m-n" aria-hidden="true">01</span><h3>Kastrull</h3><p class="m-k">Krispigast och mest smak</p>
-      <ol class="steps"><li>Täck botten av en tjockbottnad kastrull med rapsolja.</li><li>Medelhög värme, ungefär 75 procent. Lägg i fyra kärnor och sätt på locket.</li><li>När de har poppat: häll i ett tunt, jämnt lager kärnor och låt locket vara på.</li></ol>
-      <a class="m-link" href="{BLOG}hur-man-poppar-den-perfekta-kastrullen-popcorn">Hela guiden<span class="sr"> om kastrullpopcorn</span></a></li>
-    <li class="m"><a class="m-img" href="{url(mp)}" tabindex="-1" aria-hidden="true"><img src="../assets/img/popper-row-s.webp" alt="" loading="lazy"></a><span class="m-n" aria-hidden="true">02</span><h3>Micro</h3><p class="m-k">Snabbast, med eller utan olja</p>
-      <p>Fäll ut Micropoppern, häll i kärnor och poppa på hög effekt i cirka 3–4 minuter.</p>
-      <a class="m-link" href="{url(mp)}">Om Micropopper{"" if mp["av"] else " (slutsåld)"}</a></li>
-    <li class="m"><a class="m-img" href="{url(op)}" tabindex="-1" aria-hidden="true"><img src="../assets/img/outdoor-s.webp" alt="" loading="lazy"></a><span class="m-n" aria-hidden="true">03</span><h3>Öppen eld</h3><p class="m-k">På grillen eller vid lägerelden</p>
-      <p>Outdoor Poppern har långt handtag och poppar direkt över glöden, på grillen eller på stranden.</p>
-      <a class="m-link" href="{url(op)}">Om Outdoor Popper, {kr(op["p"])}</a></li>
+    <li><span class="m-n" aria-hidden="true">01</span><h3>Kastrull</h3><p>Täck botten med rapsolja, värm på medelhög värme och testa med fyra kärnor under locket. Krispigast och mest smak.</p><a class="m-link" href="{BLOG}hur-man-poppar-den-perfekta-kastrullen-popcorn">Hela guiden<span class="sr"> om kastrullpopcorn</span></a></li>
+    <li><span class="m-n" aria-hidden="true">02</span><h3>Micro</h3><p>Häll kärnor i Micropoppern och poppa på hög effekt i cirka 3–4 minuter, med eller utan olja.</p><a class="m-link" href="{url(mp)}">Om Micropopper</a></li>
+    <li><span class="m-n" aria-hidden="true">03</span><h3>Öppen eld</h3><p>Outdoor Poppern har långt handtag och poppar direkt över glöden, på grillen eller vid lägerelden.</p><a class="m-link" href="{url(op)}">Om Outdoor Popper</a></li>
   </ol>
-  <article class="recipe">
-    <img src="../assets/img/recept.webp" alt="Chokladpopcorn med havssalt på en bakplåt" loading="lazy" width="800" height="800">
-    <div class="recipe-t"><p class="kick">Recept</p><h3>Chokladpopcorn med havssalt</h3>
-      <ul class="ingr"><li>2 msk rapsolja</li><li>1 dl popcornkärnor</li><li>70 g mörk choklad, smält</li><li>¼ tsk havssalt</li></ul>
-      <p>Poppa i kastrull, ringla över chokladen och strö över saltet. Låt stelna i 30 minuter.</p>
-      <div class="recipe-b">{saltbtn}<a class="m-link" href="{BLOG}recept-pa-chokladpopcorn-med-en-twist-av-havssalt">Hela receptet</a></div></div>
-  </article>
+  <a class="recipe" href="{BLOG}recept-pa-chokladpopcorn-med-en-twist-av-havssalt"><img src="../assets/img/recept.webp" alt="" loading="lazy" width="800" height="800"><span><small>Recept</small><b>Chokladpopcorn med havssalt</b></span><i aria-hidden="true">→</i></a>
 </section>'''
 
 HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.', 'Äntligen'), ('Özcan I.', 'Bra investering'), ('Susanne L.', 'Riktigt nöjd'), ('Agneta', 'Små goda'), ('Marita B.', 'Bästa bästa'), ('Anna G.', 'Jättebra')]
@@ -382,13 +372,21 @@ home = f'''<section class="hero">
   <div class="hero-in">
     <h1>Seriously good popcorn</h1>
     <p>Gourmetkärnor från en familjefarm i USA, handpackade i vår egen fabrik.</p>
-    <div class="hero-btns"><a class="btn btn-w" href="#hitta">Hitta er sort</a><a class="btn btn-ghost" href="{curl("sorter")}">Handla alla sorter</a></div>
+    <div class="hero-btns"><a class="btn btn-w" href="{curl("sorter")}">Handla sorter</a><a class="btn btn-ghost" href="{curl("kits")}">Se kits och presenter</a></div>
     <a class="hero-proof" href="#omdomen"><span class="stars" aria-hidden="true">★★★★★</span>{SCORE} av 5 från {REV["count"]} recensioner · 20 000+ kunder</a>
   </div>
   <button class="hero-pause" type="button" data-pause aria-label="Pausa filmen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
 </section>
 
-{QUIZ}
+<section class="fam rv" aria-labelledby="fam-h">
+  <div class="fam-img"><img src="../assets/img/familj-s.webp" srcset="../assets/img/familj-s.webp 800w, ../assets/img/familj.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="720" alt="Familjen bakom The Popping Company vinkar framför fabriken" loading="lazy"></div>
+  <div class="fam-t">
+    <p class="kick">Familjeföretag</p>
+    <h2 id="fam-h">Det började vid ett köksbord, inte i en fabrik</h2>
+    <p>Efter ett avsnitt av Shark Tank beställde familjen 17 ton kärnor från en farm i USA. I dag fyller och etiketterar vi varje burk för hand i egen fabrik, och äldste sonen Cliff driver bolaget vidare som vd.</p>
+    <a class="btn btn-r" href="#historia">Från fält till burk</a>
+  </div>
+</section>
 
 <section class="sec rv" aria-labelledby="kat-h">
   <h2 class="sec-h" id="kat-h">Handla efter kategori</h2>
@@ -416,7 +414,7 @@ home = f'''<section class="hero">
 
 <section class="guide rv" id="guide" aria-labelledby="guide-h">
   <div class="guide-in">
-    <header class="guide-head"><p class="kick">Jämför sorterna</p><h2 id="guide-h">Fem sorter, fem karaktärer</h2><p>Olika storlek, smak och krispighet. Välj en sort och jämför storleken poppad.</p></header>
+    <header class="guide-head"><div><p class="kick">Ny hos oss? Börja här</p><h2 id="guide-h">Hitta er sort</h2><p>Fem sorter med olika storlek, smak och krispighet.</p></div><button class="btn btn-ghost qd-open" type="button" data-quiz-open aria-haspopup="dialog">Osäker? Svara på tre frågor</button></header>
     {guide()}
   </div>
 </section>
@@ -433,15 +431,6 @@ home = f'''<section class="hero">
 
 {SCHOOL}
 
-<section class="fam rv" aria-labelledby="fam-h">
-  <div class="fam-img"><img src="../assets/img/familj-s.webp" srcset="../assets/img/familj-s.webp 800w, ../assets/img/familj.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="720" alt="Familjen bakom The Popping Company vinkar framför fabriken" loading="lazy"></div>
-  <div class="fam-t">
-    <p class="kick">Familjeföretag</p>
-    <h2 id="fam-h">Det började vid ett köksbord, inte i en fabrik</h2>
-    <p>Efter ett avsnitt av Shark Tank beställde familjen 17 ton kärnor från en farm i USA. I dag fyller och etiketterar vi varje burk för hand i egen fabrik, och äldste sonen Cliff driver bolaget vidare som vd.</p>
-    <a class="btn btn-r" href="#historia">Följ kärnan från fält till burk</a>
-  </div>
-</section>
 
 <section class="route" id="historia" aria-labelledby="route-h">
   <header class="route-head rv">
@@ -466,7 +455,9 @@ home = f'''<section class="hero">
 <section class="b2b rv">
   <div><h2>Sälj våra popcorn i er butik</h2><p>Butiker, kaféer och biografer säljer redan våra kärnor. Fyra arbetsdagar från order till hylla.</p></div>
   <a class="btn btn-y" href="https://thepoppingcompany.se/pages/bli-aterforsaljare">Ansök som återförsäljare</a>
-</section>'''
+</section>
+
+{QUIZ}'''
 page('index.html', 'The Popping Company · Gourmetpopcorn, kryddor och tillbehör',
      'Gourmetkärnor från en familjefarm i USA, handpackade i egen fabrik. Sorter, kits, kryddor och tillbehör. Fri frakt över 600 kr.', home, 'home')
 

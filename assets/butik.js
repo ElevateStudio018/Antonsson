@@ -89,8 +89,9 @@
     if (many) {
       const list = many.dataset.addmany.split(',').filter((id) => by[id]?.av);
       list.forEach((id) => { cart[id] = (cart[id] || 0) + 1; });
-      save(); render(); fly(many);
-      setTimeout(() => setDrawer(true), still ? 0 : 700);
+      save(); render();
+      many.closest('dialog')?.close();
+      setTimeout(() => setDrawer(true), still ? 0 : 150);
       return;
     }
     const a = e.target.closest('[data-add]');
@@ -255,7 +256,7 @@
           <div class="qr-b"><button class="btn btn-r" type="button" data-addmany="${items.map((x) => x.id).join(',')}">Lägg allt i korgen, ${kr(sum)}</button><button class="link" type="button" data-quiz-reset>Gör om testet</button></div>
         </div></div>`;
       show(steps.length); res.focus({ preventScroll: true });
-      res.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+      res.closest('dialog')?.scrollTo({ top: 0 });
     };
     qz.addEventListener('change', (e) => {
       if (e.target.type !== 'radio') return;
@@ -265,6 +266,13 @@
     $('[data-quiz-back]').addEventListener('click', () => show(Math.max(0, Math.min(i, steps.length) - 1)));
     qz.addEventListener('click', (e) => { if (e.target.closest('[data-quiz-reset]')) { qz.reset(); show(0); $('input', steps[0]).focus(); } });
     show(0);
+    const dlg = qz.closest('dialog');
+    if (dlg) {
+      $$('[data-quiz-open]').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); $('input', steps[i] || steps[0])?.focus(); }));
+      $('[data-quiz-close]', dlg).addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      if (location.hash === '#hitta') dlg.showModal();
+    }
   }
 
   // ---------- Varukorgssida ----------
