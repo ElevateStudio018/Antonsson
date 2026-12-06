@@ -364,9 +364,9 @@ saltbtn = (f'<button class="btn btn-r" type="button" data-add="{salt["id"]}">Kö
 SCHOOL = f'''<section class="school rv" id="poppskolan" aria-labelledby="school-h">
   <header class="school-head"><p class="kick">Poppskolan</p><h2 id="school-h">Tre sätt att poppa</h2></header>
   <ol class="methods">
-    <li><span class="m-n" aria-hidden="true">01</span><h3>Kastrull</h3><p>Täck botten med rapsolja, värm på medelhög värme och testa med fyra kärnor under locket. Krispigast och mest smak.</p><a class="m-link" href="{BLOG}hur-man-poppar-den-perfekta-kastrullen-popcorn">Hela guiden<span class="sr"> om kastrullpopcorn</span></a></li>
-    <li><span class="m-n" aria-hidden="true">02</span><h3>Micro</h3><p>Häll kärnor i Micropoppern och poppa på hög effekt i cirka 3–4 minuter, med eller utan olja.</p><a class="m-link" href="{url(mp)}">Om Micropopper</a></li>
-    <li><span class="m-n" aria-hidden="true">03</span><h3>Öppen eld</h3><p>Outdoor Poppern har långt handtag och poppar direkt över glöden, på grillen eller vid lägerelden.</p><a class="m-link" href="{url(op)}">Om Outdoor Popper</a></li>
+    <li><h3>Kastrull</h3><p>Täck botten med rapsolja, värm på medelhög värme och testa med fyra kärnor under locket. Krispigast och mest smak.</p><a class="m-link" href="{BLOG}hur-man-poppar-den-perfekta-kastrullen-popcorn">Hela guiden<span class="sr"> om kastrullpopcorn</span></a></li>
+    <li><h3>Micro</h3><p>Häll kärnor i Micropoppern och poppa på hög effekt i cirka 3–4 minuter, med eller utan olja.</p><a class="m-link" href="{url(mp)}">Om Micropopper</a></li>
+    <li><h3>Öppen eld</h3><p>Outdoor Poppern har långt handtag och poppar direkt över glöden, på grillen eller vid lägerelden.</p><a class="m-link" href="{url(op)}">Om Outdoor Popper</a></li>
   </ol>
   <a class="recipe" href="{BLOG}recept-pa-chokladpopcorn-med-en-twist-av-havssalt"><img src="../assets/img/recept.webp" alt="" loading="lazy" width="800" height="800"><span><small>Recept</small><b>Chokladpopcorn med havssalt</b></span><i aria-hidden="true">→</i></a>
 </section>'''
@@ -375,7 +375,18 @@ HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.',
 revs_home = ''.join(revcard(next(r for r in REV['reviews'] if r['who'] == w and r['t'].startswith(t))) for w, t in HOME_REV)
 spice = by['sourcream-chives-popcornkrydd']
 
-QUIZ = QUIZ
+LINES = {
+    'big-yellow': 'Stora fluffiga popcorn med en smörig ton.',
+    'white-mini-380g': 'Vårt minsta popcorn. Nästan helt utan skal, krispigt och med en smörig ton.',
+    'red-380-g': 'Vårt vackraste popcorn. Nötig, kritvit och med extra krisp.',
+    'blue-mini-flaska-380-g': 'En något söt och rund ton. Väldigt krispig i sin textur.',
+    'perfect-mix-380g': 'En blandning av alla våra gourmetpopcorn, för den som inte kan välja.',
+}
+LINEUP = ''.join(
+    f'<li><a href="{url(by[h])}"><span class="sorts-img"><img src="{IMG}{by[h]["img"][0]}.webp" alt="" loading="lazy" width="900" height="900">'
+    f'{"" if by[h]["av"] else '<span class="badge gray">Slutsåld</span>'}</span>'
+    f'<b>{e(by[h]["n"].replace(" 380 g", ""))}</b><span class="sorts-t">{e(t)}</span><span class="sorts-p">{kr(by[h]["p"])}</span></a></li>'
+    for h, t in LINES.items())
 home = f'''<section class="hero">
   <video class="hero-v" autoplay muted loop playsinline preload="metadata" poster="../assets/img/hero-poster.webp" aria-hidden="true" data-src-m="../assets/img/hero-m.mp4" data-src-d="../assets/img/hero.mp4"></video>
   <div class="hero-in">
@@ -421,10 +432,10 @@ home = f'''<section class="hero">
   </div>
 </section>
 
-<section class="guide rv" id="guide" aria-labelledby="guide-h">
-  <div class="guide-in">
-    <header class="guide-head"><div><p class="kick">Ny hos oss? Börja här</p><h2 id="guide-h">Hitta er sort</h2><p>Fem sorter med olika storlek, smak och krispighet.</p></div><button class="btn btn-ghost qd-open" type="button" data-quiz-open aria-haspopup="dialog">Osäker? Svara på tre frågor</button></header>
-    {guide()}
+<section class="sorts rv" id="sorter" aria-labelledby="sorts-h">
+  <div class="sorts-in">
+    <div class="sec-row"><h2 class="sec-h" id="sorts-h">Våra sorter</h2><a class="see-all" href="{curl("sorter")}">Visa alla</a></div>
+    <ul class="sorts-l">{LINEUP}</ul>
   </div>
 </section>
 
@@ -465,8 +476,7 @@ home = f'''<section class="hero">
   <div><h2>Sälj våra popcorn i er butik</h2><p>Butiker, kaféer och biografer säljer redan våra kärnor. Fyra arbetsdagar från order till hylla.</p></div>
   <a class="btn btn-y" href="https://thepoppingcompany.se/pages/bli-aterforsaljare">Ansök som återförsäljare</a>
 </section>
-
-{QUIZ}'''
+'''
 page('index.html', 'The Popping Company · Gourmetpopcorn, kryddor och tillbehör',
      'Gourmetkärnor från en familjefarm i USA, handpackade i egen fabrik. Sorter, kits, kryddor och tillbehör. Fri frakt över 600 kr.', home, 'home')
 
@@ -539,7 +549,6 @@ for p in P:
     <p class="pd-price">{price}</p>
     <p class="pd-stock">{stock}</p>
     {altbox}<div class="pd-buy">{buy}</div>
-    {sizes(sortkey(p)) if sortkey(p) else ''}
     <ul class="pd-usp">
       <li>Fri frakt över 600 kr, annars 69 kr</li>
       <li>Framme inom 3–5 arbetsdagar efter att vi skickat</li>
