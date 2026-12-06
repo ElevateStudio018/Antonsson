@@ -42,6 +42,7 @@ ul{list-style:none}
 /* ---------- Sidhuvud ---------- */
 .ann{background:var(--char);color:#fff;text-align:center;font-weight:600;font-size:.84rem;padding:9px var(--pad);letter-spacing:.01em}
 .ann span{margin:0 10px;opacity:.4}
+.ann b{font-weight:inherit}
 @media (max-width:700px){.ann span,.ann span~*{display:none}.ann p{font-size:.78rem}}
 .hd{background:var(--wine);color:#fff;position:sticky;top:0;z-index:40;transition:box-shadow .25s}
 .hd.stuck{box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -154,7 +155,7 @@ ul{list-style:none}
 .rail.rev-rail{grid-auto-columns:min(80vw,320px)}
 @media (min-width:900px){.rail.rev-rail{grid-auto-columns:calc((100% - 3*16px)/4)}}
 .rc{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--sand);border-radius:8px;min-height:100%}
-.rc blockquote{font-weight:600;font-size:1rem;line-height:1.5;flex:1}
+.rc blockquote{font-weight:600;font-size:1rem;line-height:1.5;flex:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;line-clamp:7;overflow:hidden}
 .rc blockquote::before{content:"”";font:900 2rem/0 var(--f);color:var(--wine);vertical-align:-.35em;margin-right:4px}
 .rc figcaption{font-size:.84rem;color:var(--muted);line-height:1.5}
 .rc figcaption b{color:var(--ink)}
@@ -223,7 +224,7 @@ ul{list-style:none}
 .cats img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .cats a:hover img{transform:scale(1.06)}
 @media (min-width:640px){.cats{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-@media (min-width:1200px){.cats{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (min-width:1000px){.cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* Produktkort */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,270px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
@@ -342,7 +343,8 @@ ul{list-style:none}
 .ft-pay span{padding:6px 12px;border:1px solid rgba(255,255,255,.25);border-radius:4px;font-weight:700;font-size:.8rem}
 .ft-bot{max-width:var(--max);margin:20px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:.84rem;opacity:.75}
 .ft-bot img{width:170px;filter:brightness(0) invert(1)}
-@media (min-width:640px){.ft-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-news{grid-column:1/-1}}
+.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-news{grid-column:1/-1}
+@media (min-width:640px){.ft-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){.ft-cols{grid-template-columns:1.6fr 1fr 1fr 1fr}.ft-news{grid-column:auto;padding-right:40px}}
 
 /* ---------- Brödsmulor ---------- */
@@ -380,7 +382,7 @@ ul{list-style:none}
 .pd-thumbs img{width:100%;height:100%;object-fit:cover}
 .pd-info{display:grid;gap:14px;align-content:start;min-width:0}
 .pd-cat{font:800 .8rem/1 var(--f);text-transform:uppercase;letter-spacing:.14em;color:var(--wine)}
-.pd h1{font:900 clamp(2rem,4vw,3.4rem)/.95 var(--f);font-stretch:108%;text-transform:uppercase;letter-spacing:-.01em}
+.pd h1{font:800 clamp(2rem,3.6vw,3.1rem)/1.02 var(--f);letter-spacing:-.025em;text-wrap:balance}
 .pd-m{color:var(--muted);font-size:1.02rem}
 .pd-price{font-size:1.6rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 .pd-price b{font-weight:900}

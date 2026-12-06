@@ -124,7 +124,7 @@ def mega(c):
     items = members(c)
     links = ''.join(f'<li><a href="{url(p)}">{e(p["n"])}{"" if p["av"] else "<span>Slutsåld</span>"}</a></li>' for p in items)
     thumbs = ''.join(f'<a class="mm-p" href="{url(p)}"><span class="mm-th"><img src="{IMG}{p["img"][0]}.webp" alt="" loading="lazy" width="900" height="900"></span>{e(p["n"])}<b>{kr(p["p"])}</b></a>'
-                     for p in sorted(items, key=lambda p: not p['av'])[:3])
+                     for p in [x for x in items if x['av']][:3])
     img, t, h, sub = PROMO[c]
     href = url(by[h]) if h else 'index.html#historia'
     return (f'<div class="mm" id="mm-{c}"><div class="mm-in">'
@@ -179,7 +179,7 @@ def page(fname, title, desc, body, kind, active=None, og_img='../assets/img/fami
 <body data-page="{kind}">
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
-<aside class="ann" aria-label="Kampanj"><p data-season="ann">Fri frakt över 600 kr <span>|</span> 14 dagars ångerrätt <span>|</span> Handpackat i egen fabrik</p></aside>
+<aside class="ann" aria-label="Kampanj"><p data-season="ann">Fri frakt över 600 kr <span>|</span><b>14 dagars ångerrätt</b> <span>|</span><b>Handpackat i egen fabrik</b></p></aside>
 
 <header class="hd">
   <div class="hd-top">
@@ -411,17 +411,19 @@ for p in P:
     stock = '<i class="dot ok" aria-hidden="true"></i>I lager. Vi skickar tisdagar och torsdagar.' if p['av'] else '<i class="dot" aria-hidden="true"></i>Slutsåld just nu'
     buy = (f'<div class="pd-qty" role="group" aria-label="Antal"><button type="button" data-pq="-1" aria-label="Minska antal">−</button><output aria-live="polite" data-pq-out>1</output><button type="button" data-pq="1" aria-label="Öka antal">+</button></div>'
            f'<button class="btn btn-r pd-add" type="button" data-add="{p["id"]}" data-n="1">Lägg i varukorgen</button>') if p['av'] else \
-          '<button class="btn btn-o pd-add" type="button" data-watch aria-pressed="false">Bevaka</button><p class="pd-note">Vi mejlar när den är tillbaka.</p>'
+          '<button class="btn btn-o pd-add" type="button" data-watch aria-pressed="false">Bevaka</button><p class="pd-note">Se liknande varor i lager nedan.</p>'
     parts = [s.strip() for s in p['d'].split('✓') if s.strip()]
     desc = f'<p>{e(parts[0])}</p>' + (f'<ul class="ticks">{"".join(f"<li>{e(s)}</li>" for s in parts[1:])}</ul>' if len(parts) > 1 else '') if parts else f'<p>{e(p["m"])}.</p>'
     rate = (f'<a class="pd-rate" href="#pd-rev">{len(mine)} {"kundrecension" if len(mine) == 1 else "kundrecensioner"}</a>' if mine else
             f'<a class="pd-rate" href="index.html#omdomen">Butiken: {SCORE} av 5 från {REV["count"]} recensioner</a>')
     revsec = (f'<section class="sec" id="pd-rev" aria-labelledby="pdr-h"><div class="sec-row"><h2 class="sec-h" id="pdr-h">Kundrecensioner</h2></div>'
               f'<div class="rail rail-static rail-4">{"".join(revcard(r, False) for r in mine)}</div></section>') if mine else ''
-    related = sorted([by[i] for i in PAIR[p['c']] if i != p['id']], key=lambda x: not x['av'])[:4]
+    related = [by[i] for i in PAIR[p['c']] if i != p['id'] and by[i]['av']]
+    related += [x for x in P if x['av'] and x['id'] != p['id'] and x not in related]
+    related = related[:4]
     badge = f'<span class="badge">−{pct(p)} %</span>' if sale else ''
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['n'], 'description': parts[0] if parts else p['m'],
-          'image': [f'https://thepoppingcompany.se/products/{p["id"]}'], 'brand': {'@type': 'Brand', 'name': 'The Popping Company'},
+          'brand': {'@type': 'Brand', 'name': 'The Popping Company'},
           'offers': {'@type': 'Offer', 'priceCurrency': 'SEK', 'price': p['p'],
                      'availability': 'https://schema.org/InStock' if p['av'] else 'https://schema.org/OutOfStock',
                      'url': f'https://thepoppingcompany.se/products/{p["id"]}'}}
@@ -469,7 +471,7 @@ korg = f'''<nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Sta
     <div class="ft-pay cp-pay" aria-label="Betalsätt"><span>Klarna</span><span>Apple Pay</span><span>PayPal</span></div>
   </aside>
 </section>
-<section class="sec" aria-labelledby="up-h"><div class="sec-row"><h2 class="sec-h" id="up-h">Glöm inte kryddan</h2></div>{rail([by[i] for i in ['sourcream-chives-popcornkrydd', 'chili-cheese', 'utan-namn-23mars_07-44', 'olje-spray-flaska']], static=True, cols4=True)}</section>'''
+<section class="sec" aria-labelledby="up-h"><div class="sec-row"><h2 class="sec-h" id="up-h">Glöm inte kryddan</h2></div>{rail([by[i] for i in ['sourcream-chives-popcornkrydd', 'chili-cheese', 'utan-namn-23mars_07-44', 'olje-spray-flaska', 'outdoor-popper'] if by[i]['av']][:4], static=True, cols4=True)}</section>'''
 page('korg.html', 'Varukorg · The Popping Company', 'Er varukorg hos The Popping Company.', korg, 'cart')
 
 # Gamla länkar (?p= och ?c=) skickas vidare till de nya sidorna

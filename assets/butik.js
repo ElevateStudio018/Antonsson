@@ -13,7 +13,7 @@
 
   // ---------- Säsong: byts automatiskt efter månad ----------
   const m = new Date().getMonth() + 1;
-  const SEASON = m >= 11 ? { ann: 'Beställ julklapparna i tid: vi skickar tisdagar och torsdagar <span>|</span> Fri frakt över 600 kr', camp: 'Julen börjar här', campbtn: 'Se kits och presenter', href: 'kategori-kits.html' }
+  const SEASON = m >= 11 ? { ann: 'Julklappar? Vi skickar tisdagar och torsdagar <span>|</span><b>Fri frakt över 600 kr</b>', camp: 'Julen börjar här', campbtn: 'Se kits och presenter', href: 'kategori-kits.html' }
     : m >= 5 && m <= 8 ? { camp: 'Sommarkväll vid elden', campbtn: 'Till Outdoor Popper', href: url('outdoor-popper') }
       : { camp: 'Popcornkväll hemma', campbtn: 'Se kits', href: 'kategori-kits.html' };
   $$('[data-season]').forEach((el) => { const v = SEASON[el.dataset.season]; if (v) el.innerHTML = v; });
@@ -90,7 +90,7 @@
     if (w) {
       const on = w.getAttribute('aria-pressed') !== 'true'; w.setAttribute('aria-pressed', String(on));
       const sr = w.querySelector('.sr'); w.textContent = on ? 'Bevakas' : 'Bevaka'; if (sr) w.append(sr);
-      toast(on ? 'Konceptsida: i butiken får ni ett mejl när varan är tillbaka.' : 'Bevakningen är borttagen.');
+      toast(on ? 'Bevakad i den här webbläsaren.' : 'Bevakningen är borttagen.');
     }
   });
 
