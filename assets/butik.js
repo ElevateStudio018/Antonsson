@@ -136,8 +136,29 @@
     closeAll();
   });
 
+  // ---------- Sortguide (flikar med piltangenter) ----------
+  const tabs = $$('.guide-tabs [role=tab]');
+  const pick = (t, focus) => {
+    tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); pick(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); pick(tabs[tabs.length - 1], true); }
+    });
+  });
+
   // ---------- Karuseller ----------
   $$('[data-scroll]').forEach((b) => b.addEventListener('click', () => { const r = document.getElementById(b.dataset.scroll); r.scrollBy({ left: +b.dataset.dir * r.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' }); }));
+  $$('.rail[id]').forEach((r) => {
+    const btns = $$(`[data-scroll="${r.id}"]`);
+    const upd = () => btns.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? r.scrollLeft < 4 : r.scrollLeft + r.clientWidth >= r.scrollWidth - 4; });
+    r.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  });
 
   // ---------- Kategorisida ----------
   if (page === 'cat') {
@@ -217,7 +238,7 @@
   function renderCartPage() {
     const ids = Object.keys(cart), sum = total(), ship = sum >= FREE || !sum ? 0 : SHIP;
     $('[data-cp-empty]').hidden = ids.length > 0;
-    $('[data-cp-lines]').innerHTML = ids.map((id) => { const x = by[id]; return `<li><a href="produkt.html?p=${id}">${th(x)}</a><div><a class="nm" href="produkt.html?p=${id}">${esc(x.n)}</a><p class="pc-m">${esc(x.m)} · ${kr(x.p)}</p>${qty(id)}</div><div class="cp-r"><b>${kr(x.p * cart[id])}</b><button type="button" class="link" data-rm="${id}">Ta bort</button></div></li>`; }).join('');
+    $('[data-cp-lines]').innerHTML = ids.map((id) => { const x = by[id]; return `<li><a href="produkt.html?p=${id}" tabindex="-1" aria-hidden="true">${th(x)}</a><div><a class="nm" href="produkt.html?p=${id}">${esc(x.n)}</a><p class="pc-m">${esc(x.m)} · ${kr(x.p)}</p>${qty(id)}</div><div class="cp-r"><b>${kr(x.p * cart[id])}</b><button type="button" class="link" data-rm="${id}">Ta bort</button></div></li>`; }).join('');
     $('[data-cp-sub]').textContent = kr(sum);
     $('[data-cp-ship]').textContent = !sum ? '–' : ship ? kr(ship) : 'Fri frakt';
     $('[data-cp-tot]').textContent = kr(sum + ship);

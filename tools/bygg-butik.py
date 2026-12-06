@@ -145,7 +145,7 @@ def page(title, desc, body, kind):
 <body data-page="{kind}">
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
-<div class="ann"><p data-season="ann">Fri frakt över 600 kr <span>|</span> 14 dagars ångerrätt <span>|</span> Handpackat i egen fabrik</p></div>
+<aside class="ann" aria-label="Kampanj"><p data-season="ann">Fri frakt över 600 kr <span>|</span> 14 dagars ångerrätt <span>|</span> Handpackat i egen fabrik</p></aside>
 
 <header class="hd">
   <div class="hd-top">
@@ -227,6 +227,30 @@ tiles = [('kategori.html?c=sorter', 'big-yellow-1', 'Sorter'), ('kategori.html?c
 cats = ''.join(f'<li><a href="{h}"><span class="tile"><img src="{IMG}{i}.webp" alt="" loading="lazy" width="900" height="900"></span>{t}</a></li>' for h, i, t in tiles)
 offers = [p['id'] for p in P if p['was'] and p['was'] > p['p']]
 spice = by['sourcream-chives-popcornkrydd']
+SORTS = [
+    ('big-yellow', 'Störst', 'Klassiska biopopcorn', 'Gyllengul kärna med len majssmak och en smörig ton. Poppar upp till stora, fluffiga och ljusgula popcorn.', 5),
+    ('white-mini-380g', 'Hälften så stora', 'Nästan utan skal', 'Ren och intensiv smak med en smörig ton. Ett ”hulless” popcorn som nästan helt saknar skalet som fastnar i tänderna.', 1),
+    ('red-380-g', 'Medelstor', 'Vitast av alla', 'Djupröd kärna, krispig med nötaktig smak. Poppad blir den vitast av alla sorter och innehåller extra mycket antioxidanter.', 3),
+    ('blue-mini-flaska-380-g', 'Medium, ofta mindre', 'Extra krispig', 'Fin vit färg med en något söt underton, därav den extra krispigheten.', 2),
+    ('perfect-mix-380g', 'Stora och små', 'För den som inte kan välja', 'En perfekt mix av stora och små kärnor i olika färger och texturer.', 0),
+]
+def guide():
+    tabs, panels = '', ''
+    for i, (h, size, tag, txt, sc) in enumerate(SORTS):
+        x = by[h]; on = i == 0
+        tabs += (f'<button type="button" role="tab" id="gt-{i}" aria-controls="gp-{i}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">'
+                 f'<span class="gt-th"><img src="{IMG}{x["img"][0]}.webp" alt="" loading="lazy" width="900" height="900"></span><span>{e(x["n"])}<small>{e(tag)}</small></span></button>')
+        dots = ''.join(f'<i class="{"on" if (sc and k < sc) or (not sc) else ""}{" mix" if not sc else ""}"></i>' for k in range(5))
+        btn = (f'<button class="btn btn-r" type="button" data-add="{h}">Köp {e(x["n"])}, {kr(x["p"])}</button>' if x['av'] else
+               '<button class="btn btn-o" type="button" data-watch aria-pressed="false">Bevaka</button>')
+        panels += (f'<div class="gp" role="tabpanel" id="gp-{i}" aria-labelledby="gt-{i}"{"" if on else " hidden"}>'
+                   f'<a class="gp-img" href="produkt.html?p={h}"><img src="{IMG}{x["img"][0]}.webp" alt="{e(x["n"])}" loading="lazy" width="900" height="900"></a>'
+                   f'<div class="gp-t"><h3>{e(x["n"])}</h3><p class="gp-tag">{e(tag)}</p>'
+                   f'<dl><div><dt>Storlek</dt><dd><span class="dots" aria-hidden="true">{dots}</span>{e(size)}</dd></div>'
+                   f'<div><dt>Pris</dt><dd>{kr(x["p"])} · {e(x["m"])}{"" if x["av"] else " · slutsåld just nu"}</dd></div></dl>'
+                   f'<p>{e(txt)}</p><div class="gp-b">{btn}<a class="gp-more" href="produkt.html?p={h}">Läs mer</a></div></div></div>')
+    return f'<div class="guide-tabs" role="tablist" aria-label="Sorter">{tabs}</div><div class="guide-panels">{panels}</div>'
+GUIDE = guide()
 HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.', 'Äntligen'), ('Özcan I.', 'Bra investering'), ('Susanne L.', 'Riktigt nöjd'), ('Agneta', 'Små goda'), ('Marita B.', 'Bästa bästa'), ('Anna G.', 'Jättebra')]
 def revcard(r):
     prod = f'<a href="produkt.html?p={r["p"]}">{e(by[r["p"]]["n"])}</a>' if r['p'] in by else ''
@@ -265,6 +289,13 @@ home = f'''<section class="hero">
 <section class="sec rv" aria-labelledby="best-h">
   <div class="sec-row"><h2 class="sec-h" id="best-h">Bästsäljare just nu</h2><a class="see-all" href="kategori.html?c=bastsaljare">Se alla</a>{arrows('best')}</div>
   {rail(BEST, 'best')}
+</section>
+
+<section class="guide rv" id="guide" aria-labelledby="guide-h">
+  <div class="guide-in">
+    <header class="guide-head"><p class="kick">Ny hos oss? Börja här</p><h2 id="guide-h">Hitta er sort</h2><p>Fem sorter med olika storlek, smak och krispighet. Klicka er igenom.</p></header>
+    {GUIDE}
+  </div>
 </section>
 
 <section class="camp rv" id="kampanj">
@@ -356,6 +387,7 @@ cat = f'''<nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Star
   <div class="toolbar"><p data-count aria-live="polite"></p>
     <div class="tools"><label class="chk"><input type="checkbox" data-stock> Bara i lager</label>
     <label class="sort-sel">Sortera <select data-sort><option value="">Utvalt</option><option value="pa">Lägst pris</option><option value="pd">Högst pris</option><option value="n">Namn A–Ö</option></select></label></div></div>
+  <h2 class="sr">Produkter</h2>
   <div class="pgrid" data-grid></div>
 </section>'''
 (ROOT / 'forslag-butik/kategori.html').write_text(page('Sortiment · The Popping Company', 'Gourmetpopcorn, kits, kryddor och tillbehör från The Popping Company.', cat, 'cat'), encoding='utf-8')
