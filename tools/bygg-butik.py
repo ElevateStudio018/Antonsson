@@ -88,6 +88,24 @@ kr = lambda n: f"{n:,}".replace(',', ' ') + ' kr'
 IMG = '../assets/shop/'
 pct = lambda p: round((1 - p['p'] / p['was']) * 100)
 
+# Varje sort har en egen färg som följer den överallt: kort, guide, produktsida.
+SORTCOL = {'yellow': ('Big Yellow', '#F2B21B'), 'white': ('White Mini', '#E9E0CB'), 'red': ('Red', '#B3263A'), 'blue': ('Blue', '#3D5DAE'), 'mix': ('Perfect Mix', '#D9822B')}
+def sortkey(p):
+    if p['c'] not in ('sorter', 'storpack'): return None
+    for k, (n, _) in SORTCOL.items():
+        if p['n'].startswith(n): return k
+# Ungefärlig poppad storlek i förhållande till varandra, enligt butikens egna sorttexter
+SIZE = [('yellow', 1.0, 'störst'), ('red', .8, 'medelstor'), ('blue', .7, 'medium, ofta mindre'), ('white', .52, 'hälften så stora'), ('mix', None, 'stora och små')]
+PUFF = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 31a7 7 0 0 1-3-12a8 8 0 0 1 9-10a8 8 0 0 1 12 0a8 8 0 0 1 6 12a7 7 0 0 1-5 10a7 7 0 0 1-10 2a7 7 0 0 1-9-2z"/><path class="pf-l" d="M15 20q3 3 6 0M22 26q3 2 5-1"/></svg>'
+def sizes(active):
+    lis = ''
+    for k, s, word in SIZE:
+        n, col = SORTCOL[k]
+        puffs = (f'<span class="pf" style="--s:1">{PUFF}</span><span class="pf" style="--s:.52">{PUFF}</span>' if s is None else f'<span class="pf" style="--s:{s}">{PUFF}</span>')
+        lis += f'<li class="{"on" if k == active else ""}" style="--sc:{col}"><span class="pfs">{puffs}</span><span class="sz-n">{e(n)}</span></li>'
+    alt = ', '.join(f'{SORTCOL[k][0]} {w}' for k, _, w in SIZE)
+    return f'<figure class="sz"><figcaption>Poppad storlek, ungefär</figcaption><ul aria-hidden="true">{lis}</ul><p class="sr">Storlek poppad: {e(alt)}.</p></figure>'
+
 def card(p):
     sale = onsale(p)
     badge = f'<span class="badge">−{pct(p)} %</span>' if sale else '' if p['av'] else '<span class="badge gray">Slutsåld</span>'
@@ -100,7 +118,11 @@ def card(p):
             f'<img src="{IMG}{p["img"][0]}.webp" alt="" loading="lazy" width="900" height="900">{alt}{badge}</a>'
             f'<div class="pc-row"><h3 class="pc-n"><a href="{url(p)}">{e(p["n"])}</a></h3>'
             f'<span class="pc-p{" sale" if sale else ""}">{price}</span></div>'
-            f'<p class="pc-m">{e(p["m"])}</p>{btn}</article>')
+            f'<p class="pc-m">{dot(p)}{e(p["m"])}</p>{btn}</article>')
+
+def dot(p):
+    k = sortkey(p)
+    return f'<i class="sd" style="--sc:{SORTCOL[k][1]}" aria-hidden="true"></i>' if k else ''
 
 def rail(items, rid=None, static=False, cols4=False):
     cls = 'rail' + (' rail-static' if static else '') + (' rail-4' if cols4 else '')
@@ -190,7 +212,7 @@ def page(fname, title, desc, body, kind, active=None, og_img='../assets/img/fami
       {ICON['search']}
       <ul class="sugg" id="sugg-1" data-sugg hidden></ul>
     </form>
-    <a class="logo" href="index.html" aria-label="The Popping Company, till start"><img src="../assets/img/logo.png" width="1200" height="159" alt="The Popping Company"></a>
+    <a class="logo" href="index.html" aria-label="The Popping Company, till start"><img src="../assets/img/logo-s.png" width="600" height="80" alt="The Popping Company"></a>
     <div class="hd-r">
       <a class="icon" href="https://thepoppingcompany.se/account" aria-label="Mitt konto">{ICON['user']}</a>
       <button class="cart" type="button" data-cart-open aria-controls="drawer" aria-expanded="false">{ICON['cart']}<span class="sr">Varukorg, </span><span data-hsum>0 kr</span><i class="cart-n" data-hcount hidden>0</i></button>
@@ -227,7 +249,7 @@ def page(fname, title, desc, body, kind, active=None, og_img='../assets/img/fami
     <div><h2>Företaget</h2><ul><li><a href="https://thepoppingcompany.se/pages/om-oss">Om oss</a></li><li><a href="https://thepoppingcompany.se/pages/bli-aterforsaljare">Bli återförsäljare</a></li><li><a href="https://www.instagram.com/thepoppingcompany">Instagram</a></li><li><a href="https://www.youtube.com/@CliffAngland">YouTube</a></li><li><a href="https://thepoppingcompany.se/policies/privacy-policy">Integritetspolicy</a></li></ul></div>
   </div>
   <div class="ft-pay" aria-label="Betalsätt"><span>Klarna</span><span>Apple Pay</span><span>PayPal</span></div>
-  <div class="ft-bot"><img src="../assets/img/logo.png" width="1200" height="159" alt="The Popping Company"><p>The Popping Company · Org.nr 556679-6065 · Säte i Åre</p></div>
+  <div class="ft-bot"><img src="../assets/img/logo-s.png" width="600" height="80" alt="The Popping Company"><p>The Popping Company · Org.nr 556679-6065 · Säte i Åre</p></div>
 </footer>
 
 <div class="scrim" data-scrim hidden></div>
@@ -259,6 +281,7 @@ cats = ''.join(f'<li><a href="{curl(c)}"><span class="tile"><img src="{IMG}{i}.w
 
 # I lager nu: butikens bästsäljare först, sedan övriga varor i lager. Slutsålt visas inte på startsidan.
 instock = [by[i] for i in BEST if by[i]['av']] + [p for p in P if p['av'] and p['id'] not in BEST]
+op = by['outdoor-popper']
 SORTS = [
     ('big-yellow', 'Störst', 'Klassiska biopopcorn', 'Gyllengul kärna med len majssmak och en smörig ton. Poppar upp till stora, fluffiga och ljusgula popcorn.', 5),
     ('white-mini-380g', 'Hälften så stora', 'Nästan utan skal', 'Ren och intensiv smak med en smörig ton. Ett ”hulless” popcorn som nästan helt saknar skalet som fastnar i tänderna.', 1),
@@ -269,24 +292,49 @@ SORTS = [
 def guide():
     tabs, panels = '', ''
     for i, (h, size, tag, txt, sc) in enumerate(SORTS):
-        x = by[h]; on = i == 0; name = x['n'].replace(' 380 g', '')
-        tabs += (f'<button type="button" role="tab" id="gt-{i}" aria-controls="gp-{i}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">'
+        x = by[h]; on = i == 0; name = x['n'].replace(' 380 g', ''); k = sortkey(x); col = SORTCOL[k][1]
+        tabs += (f'<button type="button" role="tab" id="gt-{i}" aria-controls="gp-{i}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}" data-sc="{col}" style="--sc:{col}">'
                  f'<span class="gt-th"><img src="{IMG}{x["img"][0]}.webp" alt="" loading="lazy" width="900" height="900"></span>'
                  f'<span>{e(name)}<small>{e(tag)}{"" if x["av"] else " · slutsåld"}</small></span></button>')
-        dots = ''.join(f'<i class="{"on" if (sc and k < sc) or not sc else ""}{" mix" if not sc else ""}"></i>' for k in range(5))
         btn = (f'<button class="btn btn-y" type="button" data-add="{h}">Köp, {kr(x["p"])}</button>' if x['av'] else
                '<button class="btn btn-o" type="button" data-watch aria-pressed="false">Bevaka</button>')
         panels += (f'<div class="gp" role="tabpanel" id="gp-{i}" aria-labelledby="gt-{i}" tabindex="0"{"" if on else " hidden"}>'
-                   f'<a class="gp-img" href="{url(x)}" tabindex="-1" aria-hidden="true"><img src="{IMG}{x["img"][0]}.webp" alt="" loading="lazy" width="900" height="900"></a>'
+                   f'<a class="gp-img" href="{url(x)}" tabindex="-1" aria-hidden="true" style="--sc:{col}"><img src="{IMG}{x["img"][0]}.webp" alt="" loading="lazy" width="900" height="900"></a>'
                    f'<div class="gp-t"><h3>{e(name)}</h3><p class="gp-tag">{e(tag)}</p>'
-                   f'<dl><div><dt>Storlek</dt><dd><span class="dots" aria-hidden="true">{dots}</span>{e(size)}</dd></div>'
+                   f'<dl><div><dt>Storlek</dt><dd>{e(size)}</dd></div>'
                    f'<div><dt>Pris</dt><dd>{kr(x["p"])} för 380 g{"" if x["av"] else " · slutsåld just nu"}</dd></div></dl>'
-                   f'<p>{e(txt)}</p><div class="gp-b">{btn}<a class="gp-more" href="{url(x)}">Om {e(name)}</a></div></div></div>')
+                   f'<p>{e(txt)}</p>{sizes(k)}<div class="gp-b">{btn}<a class="gp-more" href="{url(x)}">Om {e(name)}</a></div></div></div>')
     return f'<div class="guide-tabs" role="tablist" aria-label="Sorter">{tabs}</div><div class="guide-panels">{panels}</div>'
+
+# ---------- Poppskolan: butikens egna guider och recept ----------
+mp = by['micropopper']; salt = by['utan-namn-23mars_07-44']
+BLOG = 'https://thepoppingcompany.se/blogs/popcorn-bloggen/'
+saltbtn = (f'<button class="btn btn-r" type="button" data-add="{salt["id"]}">Köp Popcornsalt, {kr(salt["p"])}</button>' if salt['av'] else '')
+SCHOOL = f'''<section class="school rv" id="poppskolan" aria-labelledby="school-h">
+  <header class="school-head"><p class="kick">Poppskolan</p><h2 id="school-h">Tre sätt att poppa</h2><p>Samma kärnor, tre metoder. Välj efter tillfälle.</p></header>
+  <ol class="methods">
+    <li class="m m-pot"><span class="m-n" aria-hidden="true">01</span><h3>Kastrull</h3><p class="m-k">Krispigast och mest smak</p>
+      <ol class="steps"><li>Täck botten av en tjockbottnad kastrull med rapsolja.</li><li>Medelhög värme, ungefär 75 procent. Lägg i fyra kärnor och sätt på locket.</li><li>När de har poppat: häll i ett tunt, jämnt lager kärnor och låt locket vara på.</li></ol>
+      <a class="m-link" href="{BLOG}hur-man-poppar-den-perfekta-kastrullen-popcorn">Hela guiden<span class="sr"> om kastrullpopcorn</span></a></li>
+    <li class="m"><a class="m-img" href="{url(mp)}" tabindex="-1" aria-hidden="true"><img src="../assets/img/popper-row-s.webp" alt="" loading="lazy"></a><span class="m-n" aria-hidden="true">02</span><h3>Micro</h3><p class="m-k">Snabbast, med eller utan olja</p>
+      <p>Fäll ut Micropoppern, häll i kärnor och poppa på hög effekt i cirka 3–4 minuter.</p>
+      <a class="m-link" href="{url(mp)}">Om Micropopper{"" if mp["av"] else " (slutsåld)"}</a></li>
+    <li class="m"><a class="m-img" href="{url(op)}" tabindex="-1" aria-hidden="true"><img src="../assets/img/outdoor-s.webp" alt="" loading="lazy"></a><span class="m-n" aria-hidden="true">03</span><h3>Öppen eld</h3><p class="m-k">På grillen eller vid lägerelden</p>
+      <p>Outdoor Poppern har långt handtag och poppar direkt över glöden, på grillen eller på stranden.</p>
+      <a class="m-link" href="{url(op)}">Om Outdoor Popper, {kr(op["p"])}</a></li>
+  </ol>
+  <article class="recipe">
+    <img src="../assets/img/recept.webp" alt="Chokladpopcorn med havssalt på en bakplåt" loading="lazy" width="800" height="800">
+    <div class="recipe-t"><p class="kick">Recept</p><h3>Chokladpopcorn med havssalt</h3>
+      <ul class="ingr"><li>2 msk rapsolja</li><li>1 dl popcornkärnor</li><li>70 g mörk choklad, smält</li><li>¼ tsk havssalt</li></ul>
+      <p>Poppa i kastrull, ringla över chokladen och strö över saltet. Låt stelna i 30 minuter.</p>
+      <div class="recipe-b">{saltbtn}<a class="m-link" href="{BLOG}recept-pa-chokladpopcorn-med-en-twist-av-havssalt">Hela receptet</a></div></div>
+  </article>
+</section>'''
 
 HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.', 'Äntligen'), ('Özcan I.', 'Bra investering'), ('Susanne L.', 'Riktigt nöjd'), ('Agneta', 'Små goda'), ('Marita B.', 'Bästa bästa'), ('Anna G.', 'Jättebra')]
 revs_home = ''.join(revcard(next(r for r in REV['reviews'] if r['who'] == w and r['t'].startswith(t))) for w, t in HOME_REV)
-op = by['outdoor-popper']; spice = by['sourcream-chives-popcornkrydd']
+spice = by['sourcream-chives-popcornkrydd']
 
 home = f'''<section class="hero">
   <video class="hero-v" autoplay muted loop playsinline preload="metadata" poster="../assets/img/hero-poster.webp" aria-hidden="true" data-src-m="../assets/img/hero-m.mp4" data-src-d="../assets/img/hero.mp4"></video>
@@ -349,6 +397,8 @@ home = f'''<section class="hero">
   </div>
   <div class="rail rev-rail" id="revs">{revs_home}</div>
 </section>
+
+{SCHOOL}
 
 <section class="route" id="historia" aria-labelledby="route-h">
   <header class="route-head rv">
@@ -433,11 +483,12 @@ for p in P:
   <div class="pd-info">
     <p class="pd-cat"><a href="{curl(p["c"])}">{e(C)}</a></p>
     <h1>{e(p["n"])}</h1>
-    <p class="pd-m">{e(p["m"])}</p>
+    <p class="pd-m">{dot(p)}{e(p["m"])}</p>
     {rate}
     <p class="pd-price">{price}</p>
     <p class="pd-stock">{stock}</p>
     <div class="pd-buy">{buy}</div>
+    {sizes(sortkey(p)) if sortkey(p) else ''}
     <ul class="pd-usp">
       <li>Fri frakt över 600 kr, annars 69 kr</li>
       <li>Framme inom 3–5 arbetsdagar efter att vi skickat</li>

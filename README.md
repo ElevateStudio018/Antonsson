@@ -14,6 +14,7 @@ Konceptsajt för The Popping Company. En sida, ett formspråk: krämvitt papper,
 - `index.html` – film överst, familjen, kategorier, bästsäljare, sortguiden "Hitta er sort", kampanjblock, recensioner, erbjudanden, citat, "Från fält till burk" och återförsäljare.
 - `kategori-<id>.html` (sorter, storpack, kits, kryddor, tillbehor, erbjudanden, bastsaljare) – färdigbyggd kategorisida med sortering och lagerfilter.
 - `produkt-<handle>.html` – färdigbyggd produktsida med bildgalleri, antal, leveransinfo, beskrivning, recensioner, "Passar bra med", OG-taggar och strukturerad produktdata (JSON-LD).
+- `varfor-byta.html` – beslutsunderlag: mätningar av dagens sajt (6 december 2026), vad som går att laga utan byte, vad ett nytt Shopify-tema ger, plan och förbehåll.
 - `produkt.html` och `kategori.html` skickar bara gamla länkar (`?p=` / `?c=`) vidare.
 
 Allt innehåll finns i HTML:en. JavaScript lägger bara till korg, sök, megameny, sortering och rörelse, så sidorna fungerar och kan delas och indexeras även utan skript.

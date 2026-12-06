@@ -134,6 +134,7 @@
   const tabs = $$('.guide-tabs [role=tab]');
   const pick = (t, focus) => {
     tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    t.closest('.guide').style.setProperty('--sc', t.dataset.sc);
     if (focus) t.focus();
   };
   tabs.forEach((t, i) => {
@@ -206,10 +207,11 @@
   // ---------- Film: mindre fil på mobil, ingen autostart vid reducerad rörelse eller sparläge ----------
   const hv = $('.hero-v'), pb = $('[data-pause]');
   if (hv) {
-    const setPaused = (on) => { if (on) hv.pause(); else hv.play().catch(() => {}); pb.setAttribute('aria-pressed', String(on)); pb.setAttribute('aria-label', on ? 'Spela filmen' : 'Pausa filmen'); };
+    const setPaused = (on) => { if (on) hv.pause(); else { if (!hv.getAttribute('src')) hv.src = innerWidth < 768 ? hv.dataset.srcM : hv.dataset.srcD; hv.play().catch(() => {}); } pb.setAttribute('aria-pressed', String(on)); pb.setAttribute('aria-label', on ? 'Spela filmen' : 'Pausa filmen'); };
     const c = navigator.connection, slow = c && (c.saveData || /2g/.test(c.effectiveType || ''));
-    hv.src = innerWidth < 768 ? hv.dataset.srcM : hv.dataset.srcD;
-    if (still || slow) { hv.removeAttribute('autoplay'); setPaused(true); } else hv.play().catch(() => {});
+    const start = () => { hv.src = innerWidth < 768 ? hv.dataset.srcM : hv.dataset.srcD; if (!still && !slow) hv.play().catch(() => {}); };
+    if (still || slow) { hv.removeAttribute('autoplay'); setPaused(true); }
+    else if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', () => setTimeout(start, 300), { once: true });
     pb.addEventListener('click', () => setPaused(pb.getAttribute('aria-pressed') !== 'true'));
   }
   if (!still && 'IntersectionObserver' in window) {
