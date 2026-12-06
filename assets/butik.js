@@ -1,6 +1,6 @@
 // Förslag 2 · butik. Sidorna är färdigbyggda i HTML; skriptet lägger bara till korg, sök, meny och rörelse. Inga bibliotek.
 (() => {
-  const { P } = window.TPC;
+  const { P, COL } = window.TPC;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const kr = (n) => `${n.toLocaleString('sv-SE')} kr`;
@@ -40,6 +40,11 @@
     $('[data-meter-bar]').style.width = `${Math.min(100, (sum / FREE) * 100)}%`;
     $('[data-empty]').hidden = ids.length > 0;
     $('[data-lines]').innerHTML = ids.map((id) => { const x = by[id]; return `<li>${th(x)}<div><a class="nm" href="${url(id)}">${esc(x.n)}</a>${qty(id)}</div><span class="pr">${kr(x.p * cart[id])}</span></li>`; }).join('');
+    // Passar till: kryddor först, sedan tillbehör, bara i lager och inte redan i korgen
+    const ups = ids.length ? [...P.filter((x) => x.cid === 'kryddor'), ...P.filter((x) => x.cid === 'tillbehor')].filter((x) => x.av && !cart[x.id]).slice(0, 2) : [];
+    $('[data-up]').hidden = !ups.length;
+    $('[data-up-l]').innerHTML = ups.map((x) => `<li>${th(x)}<div><a class="nm" href="${url(x.id)}">${esc(x.n)}</a><span>${kr(x.p)}</span></div><button class="btn btn-o btn-s" type="button" data-add="${x.id}">Lägg till<span class="sr"> ${esc(x.n)}</span></button></li>`).join('');
+    $('[data-gift-wrap]').hidden = !ids.length;
     if (page === 'cart') renderCartPage();
   }
 
@@ -76,10 +81,18 @@
     if (!by[id]) return;
     cart[id] = (cart[id] || 0) + n; save(); render(); fly(btn);
     setTimeout(() => { openBtn.classList.remove('bump'); void openBtn.offsetWidth; openBtn.classList.add('bump'); }, still ? 0 : 600);
-    toast(`${by[id].n} ligger i varukorgen. ${meterText(total())}.`);
+    if (!drawer.classList.contains('on')) toast(`${by[id].n} ligger i varukorgen. ${meterText(total())}.`);
   };
 
   document.addEventListener('click', (e) => {
+    const many = e.target.closest('[data-addmany]');
+    if (many) {
+      const list = many.dataset.addmany.split(',').filter((id) => by[id]?.av);
+      list.forEach((id) => { cart[id] = (cart[id] || 0) + 1; });
+      save(); render(); fly(many);
+      setTimeout(() => setDrawer(true), still ? 0 : 700);
+      return;
+    }
     const a = e.target.closest('[data-add]');
     if (a) { add(a.dataset.add, +(a.dataset.n || 1), a); return; }
     const q = e.target.closest('[data-qty]');
@@ -189,6 +202,69 @@
       $('[data-sticky-btn]').addEventListener('click', () => add(addBtn.dataset.add, n, addBtn));
       new IntersectionObserver(([en]) => { bar.hidden = en.isIntersecting || en.boundingClientRect.top > 0; }).observe(addBtn);
     }
+  }
+
+  // ---------- Presenthälsning: sparas och hålls i synk mellan korg och korgsida ----------
+  const GKEY = 'tpc-gift';
+  let gift = ''; try { gift = localStorage.getItem(GKEY) || ''; } catch { /* privat läge */ }
+  $$('[data-gift]').forEach((t) => {
+    t.value = gift; if (gift) t.closest('details').open = true;
+    t.addEventListener('input', () => { gift = t.value; try { localStorage.setItem(GKEY, gift); } catch { /* */ } $$('[data-gift]').forEach((o) => { if (o !== t) o.value = gift; }); });
+  });
+
+  // ---------- Hitta er sort: tre frågor, ett färdigt paket ----------
+  const qz = $('[data-quiz]');
+  if (qz) {
+    const steps = $$('.qs', qz), res = $('[data-quiz-res]'), nav = $('[data-quiz-nav]'), dots = $$('.qz-dots i', qz);
+    const NAME = { yellow: 'Big Yellow', white: 'White Mini', red: 'Red', blue: 'Blue', mix: 'Perfect Mix' };
+    const WHY = {
+      yellow: 'Stora, fluffiga och ljusgula popcorn med en smörig ton. Klassiska biopopcorn.',
+      white: 'Nästan helt utan skal och med ren, smörig smak. Hälften så stora som Big Yellow.',
+      blue: 'Fin vit färg och en något söt underton, därav den extra krispigheten.',
+      red: 'Krispig med nötaktig smak, och vitast av alla sorter när den har poppats.',
+      mix: 'Stora och små kärnor i olika färger och texturer, för den som inte vill välja.',
+    };
+    const NEAR = { red: 'yellow', blue: 'white', mix: 'yellow', white: 'yellow', yellow: 'white' };
+    const SPICE = { salt: 'utan-namn-23mars_07-44', sour: 'sourcream-chives-popcornkrydd', chili: 'chili-cheese' };
+    const TOOL = { micro: 'micropopper', fire: 'outdoor-popper' };
+    let i = 0;
+    qz.classList.add('js');
+    const show = (n) => {
+      i = n; res.hidden = n < steps.length;
+      steps.forEach((s, j) => { s.hidden = j !== n; });
+      nav.hidden = n === 0; dots.forEach((d, j) => d.classList.toggle('on', j <= n));
+      if (n < steps.length) { const f = $('input:checked', steps[n]) || $('input', steps[n]); if (document.activeElement && qz.contains(document.activeElement)) f.focus(); }
+    };
+    const firstIn = (k) => P.find((x) => x.k === k && x.av);
+    const result = () => {
+      const v = (n) => ($(`input[name="${n}"]:checked`, qz) || {}).value;
+      const want = v('s'), how = v('m'), taste = v('k');
+      let k = want, sort = firstIn(k), swap = '';
+      if (!sort) { k = NEAR[want]; sort = firstIn(k); swap = `${NAME[want]} är slutsåld just nu. Närmast i lager är ${NAME[k]}.`; }
+      const spice = by[SPICE[taste]], tool = TOOL[how] ? by[TOOL[how]] : null;
+      const items = [sort, spice, tool].filter((x) => x && x.av);
+      const note = how === 'pot' ? 'Kastrull och rapsolja räcker.' : how === 'fire' ? 'Outdoor Poppern poppar direkt över glöden.'
+        : tool.av ? 'Micropoppern poppar med eller utan olja.' : 'Micropoppern är slutsåld just nu, så poppa i kastrull så länge.';
+      const sum = items.reduce((s, x) => s + x.p, 0);
+      res.style.setProperty('--sc', COL[k]);
+      res.innerHTML = `<div class="qr">
+        <a class="qr-vis" href="${url(sort.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG}${P.find((x) => x.k === k).img}.webp" alt="" width="900" height="900"></a>
+        <div class="qr-t"><p class="kick">Er sort</p><h3>${NAME[k]}</h3><p>${WHY[k]}</p>${swap ? `<p class="qr-swap">${swap}</p>` : ''}
+          <ul class="qr-l">${items.map((x) => `<li>${th(x)}<div><a class="nm" href="${url(x.id)}">${esc(x.n)}</a><span>${esc(x.m)}</span></div><b>${kr(x.p)}</b></li>`).join('')}</ul>
+          <p class="qr-note">${note} <a href="#poppskolan">Så poppar ni</a></p>
+          <div class="qr-b"><button class="btn btn-r" type="button" data-addmany="${items.map((x) => x.id).join(',')}">Lägg allt i korgen, ${kr(sum)}</button><button class="link" type="button" data-quiz-reset>Gör om testet</button></div>
+        </div></div>`;
+      show(steps.length); res.focus({ preventScroll: true });
+      res.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+    };
+    qz.addEventListener('change', (e) => {
+      if (e.target.type !== 'radio') return;
+      setTimeout(() => (i < steps.length - 1 ? show(i + 1) : result()), still ? 0 : 260);
+    });
+    qz.addEventListener('submit', (e) => e.preventDefault());
+    $('[data-quiz-back]').addEventListener('click', () => show(Math.max(0, Math.min(i, steps.length) - 1)));
+    qz.addEventListener('click', (e) => { if (e.target.closest('[data-quiz-reset]')) { qz.reset(); show(0); $('input', steps[0]).focus(); } });
+    show(0);
   }
 
   // ---------- Varukorgssida ----------

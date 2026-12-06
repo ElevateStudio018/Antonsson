@@ -78,10 +78,11 @@ def members(c):
     if c == 'erbjudanden': return [p for p in P if onsale(p)]
     return [p for p in P if p['c'] == c]
 
-# Data till webbläsaren: bara det korgen och sökningen behöver
-lite = [{'id': p['id'], 'n': p['n'], 'm': p['m'], 'c': CATS[p['c']][0], 'p': p['p'], 'av': p['av'], 'img': p['img'][0]} for p in P]
-(ROOT / 'assets/tpc-data.js').write_text('// Genererad av tools/bygg-butik.py. Ögonblicksbild av thepoppingcompany.se 2026-12-06.\nwindow.TPC = '
-    + json.dumps({'P': lite}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+def write_data():
+  # Data till webbläsaren: det korgen, sökningen och sorttestet behöver
+  lite = [{'id': p['id'], 'n': p['n'], 'm': p['m'], 'c': CATS[p['c']][0], 'cid': p['c'], 'k': sortkey(p), 'p': p['p'], 'av': p['av'], 'img': p['img'][0]} for p in P]
+  (ROOT / 'assets/tpc-data.js').write_text('// Genererad av tools/bygg-butik.py. Ögonblicksbild av thepoppingcompany.se 2026-12-06.\nwindow.TPC = '
+    + json.dumps({'P': lite, 'COL': {k: v[1] for k, v in SORTCOL.items()}}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 
 e = html.escape
 kr = lambda n: f"{n:,}".replace(',', ' ') + ' kr'
@@ -119,6 +120,17 @@ def card(p):
             f'<div class="pc-row"><h3 class="pc-n"><a href="{url(p)}">{e(p["n"])}</a></h3>'
             f'<span class="pc-p{" sale" if sale else ""}">{price}</span></div>'
             f'<p class="pc-m">{dot(p)}{e(p["m"])}</p>{btn}</article>')
+
+write_data()
+
+# Slutsåld vara: visa samma sort i annan storlek, annars något liknande i lager
+def alt_for(p):
+    k = sortkey(p)
+    same = [x for x in P if k and sortkey(x) == k and x['av'] and x['id'] != p['id']]
+    if same: return same[0], f'{SORTCOL[k][0]} finns i lager i en annan storlek'
+    near = [x for x in P if x['c'] == p['c'] and x['av'] and x['id'] != p['id']]
+    if near: return near[0], 'I lager just nu, i samma kategori'
+    return None, None
 
 def dot(p):
     k = sortkey(p)
@@ -258,6 +270,8 @@ def page(fname, title, desc, body, kind, active=None, og_img='../assets/img/fami
   <div class="meter"><p data-meter-t>600 kr kvar till fri frakt</p><div class="bar"><span data-meter-bar></span></div></div>
   <ul class="lines" data-lines></ul>
   <p class="empty" data-empty>Varukorgen är tom.</p>
+  <div class="dr-up" data-up hidden><p class="dr-up-h">Passar till</p><ul data-up-l></ul></div>
+  <div class="dr-gift" data-gift-wrap hidden><details class="gift" data-gift-box><summary>Det är en present</summary><label class="gift-l" for="gift-d">Hälsning till mottagaren</label><textarea id="gift-d" data-gift maxlength="200" rows="3" placeholder="Till exempel: God jul och trevlig filmkväll"></textarea><p class="gift-n">Följer med som en anteckning på ordern.</p></details></div>
   <div class="dr-f"><div class="sum"><span>Totalt</span><strong data-sum>0 kr</strong></div><a class="btn btn-r btn-block" href="korg.html">Till varukorgen</a><button class="link" type="button" data-cart-close>Fortsätt handla</button></div>
 </aside>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
@@ -306,6 +320,32 @@ def guide():
                    f'<p>{e(txt)}</p>{sizes(k)}<div class="gp-b">{btn}<a class="gp-more" href="{url(x)}">Om {e(name)}</a></div></div></div>')
     return f'<div class="guide-tabs" role="tablist" aria-label="Sorter">{tabs}</div><div class="guide-panels">{panels}</div>'
 
+# ---------- Hitta er sort: tre frågor, ett färdigt paket ----------
+def qopt(name, val, title, sub, col=None):
+    sw = f'<i class="qo-sw" style="--sc:{col}" aria-hidden="true"></i>' if col else ''
+    return (f'<label class="qo"><input type="radio" name="{name}" value="{val}" required>'
+            f'<span class="qo-b">{sw}<b>{e(title)}</b><small>{e(sub)}</small></span></label>')
+C_ = lambda k: SORTCOL[k][1]
+QUIZ = f"""<section class="quiz rv" id="hitta" aria-labelledby="quiz-h">
+  <div class="quiz-in">
+    <header class="quiz-head"><p class="kick">Hitta er sort</p><h2 id="quiz-h">Er popcornkväll på tre klick</h2><p>Svara på tre frågor, så sätter vi ihop sort, krydda och rätt redskap.</p></header>
+    <form class="qz" data-quiz novalidate>
+      <fieldset class="qs" data-step="0"><legend><span class="qs-n">Fråga 1 av 3</span>Vad är viktigast i skålen?</legend><div class="qopts">
+        {qopt('s', 'yellow', 'Stora och fluffiga', 'Som på bio', C_('yellow'))}{qopt('s', 'white', 'Inga skal i tänderna', 'Små, möra och nästan skalfria', C_('white'))}{qopt('s', 'blue', 'Extra krispigt', 'Med en söt underton', C_('blue'))}{qopt('s', 'red', 'Nötig smak', 'Krispig, vitast av alla poppad', C_('red'))}{qopt('s', 'mix', 'Lite av allt', 'Stora och små i samma skål', C_('mix'))}
+      </div></fieldset>
+      <fieldset class="qs" data-step="1"><legend><span class="qs-n">Fråga 2 av 3</span>Hur poppar ni?</legend><div class="qopts">
+        {qopt('m', 'pot', 'I kastrull', 'Krispigast, med olja')}{qopt('m', 'micro', 'I micron', 'Snabbast, med eller utan olja')}{qopt('m', 'fire', 'Över öppen eld', 'På grillen eller vid lägerelden')}
+      </div></fieldset>
+      <fieldset class="qs" data-step="2"><legend><span class="qs-n">Fråga 3 av 3</span>Hur vill ni krydda?</legend><div class="qopts">
+        {qopt('k', 'salt', 'Bara salt', 'Finmalet havssalt')}{qopt('k', 'sour', 'Sourcream &amp; Chives'.replace('&amp;', '&'), 'Krämig och mild')}{qopt('k', 'chili', 'Chili Cheese', 'Ost med lite hetta')}
+      </div></fieldset>
+      <div class="qz-nav" data-quiz-nav hidden><button class="link" type="button" data-quiz-back>Tillbaka</button><span class="qz-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="qz-res" data-quiz-res tabindex="-1" hidden></div>
+      <noscript><p>Testet behöver JavaScript. <a href="{curl('sorter')}">Se alla sorter</a>.</p></noscript>
+    </form>
+  </div>
+</section>"""
+
 # ---------- Poppskolan: butikens egna guider och recept ----------
 mp = by['micropopper']; salt = by['utan-namn-23mars_07-44']
 BLOG = 'https://thepoppingcompany.se/blogs/popcorn-bloggen/'
@@ -336,26 +376,19 @@ HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.',
 revs_home = ''.join(revcard(next(r for r in REV['reviews'] if r['who'] == w and r['t'].startswith(t))) for w, t in HOME_REV)
 spice = by['sourcream-chives-popcornkrydd']
 
+QUIZ = QUIZ
 home = f'''<section class="hero">
   <video class="hero-v" autoplay muted loop playsinline preload="metadata" poster="../assets/img/hero-poster.webp" aria-hidden="true" data-src-m="../assets/img/hero-m.mp4" data-src-d="../assets/img/hero.mp4"></video>
   <div class="hero-in">
     <h1>Seriously good popcorn</h1>
     <p>Gourmetkärnor från en familjefarm i USA, handpackade i vår egen fabrik.</p>
-    <div class="hero-btns"><a class="btn btn-w" href="{curl("sorter")}">Handla sorter</a><a class="btn btn-ghost" href="{curl("kits")}">Se kits och presenter</a></div>
+    <div class="hero-btns"><a class="btn btn-w" href="#hitta">Hitta er sort</a><a class="btn btn-ghost" href="{curl("sorter")}">Handla alla sorter</a></div>
     <a class="hero-proof" href="#omdomen"><span class="stars" aria-hidden="true">★★★★★</span>{SCORE} av 5 från {REV["count"]} recensioner · 20 000+ kunder</a>
   </div>
   <button class="hero-pause" type="button" data-pause aria-label="Pausa filmen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
 </section>
 
-<section class="fam rv" aria-labelledby="fam-h">
-  <div class="fam-img"><img src="../assets/img/familj-s.webp" srcset="../assets/img/familj-s.webp 800w, ../assets/img/familj.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="720" alt="Familjen bakom The Popping Company vinkar framför fabriken" loading="lazy"></div>
-  <div class="fam-t">
-    <p class="kick">Familjeföretag</p>
-    <h2 id="fam-h">Det började vid ett köksbord, inte i en fabrik</h2>
-    <p>Efter ett avsnitt av Shark Tank beställde familjen 17 ton kärnor från en farm i USA. I dag fyller och etiketterar vi varje burk för hand i egen fabrik, och äldste sonen Cliff driver bolaget vidare som vd.</p>
-    <a class="btn btn-r" href="#historia">Från fält till burk</a>
-  </div>
-</section>
+{QUIZ}
 
 <section class="sec rv" aria-labelledby="kat-h">
   <h2 class="sec-h" id="kat-h">Handla efter kategori</h2>
@@ -383,7 +416,7 @@ home = f'''<section class="hero">
 
 <section class="guide rv" id="guide" aria-labelledby="guide-h">
   <div class="guide-in">
-    <header class="guide-head"><p class="kick">Ny hos oss? Börja här</p><h2 id="guide-h">Hitta er sort</h2><p>Fem sorter med olika storlek, smak och krispighet.</p></header>
+    <header class="guide-head"><p class="kick">Jämför sorterna</p><h2 id="guide-h">Fem sorter, fem karaktärer</h2><p>Olika storlek, smak och krispighet. Välj en sort och jämför storleken poppad.</p></header>
     {guide()}
   </div>
 </section>
@@ -399,6 +432,16 @@ home = f'''<section class="hero">
 </section>
 
 {SCHOOL}
+
+<section class="fam rv" aria-labelledby="fam-h">
+  <div class="fam-img"><img src="../assets/img/familj-s.webp" srcset="../assets/img/familj-s.webp 800w, ../assets/img/familj.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="720" alt="Familjen bakom The Popping Company vinkar framför fabriken" loading="lazy"></div>
+  <div class="fam-t">
+    <p class="kick">Familjeföretag</p>
+    <h2 id="fam-h">Det började vid ett köksbord, inte i en fabrik</h2>
+    <p>Efter ett avsnitt av Shark Tank beställde familjen 17 ton kärnor från en farm i USA. I dag fyller och etiketterar vi varje burk för hand i egen fabrik, och äldste sonen Cliff driver bolaget vidare som vd.</p>
+    <a class="btn btn-r" href="#historia">Följ kärnan från fält till burk</a>
+  </div>
+</section>
 
 <section class="route" id="historia" aria-labelledby="route-h">
   <header class="route-head rv">
@@ -461,7 +504,15 @@ for p in P:
     stock = '<i class="dot ok" aria-hidden="true"></i>I lager. Vi skickar tisdagar och torsdagar.' if p['av'] else '<i class="dot" aria-hidden="true"></i>Slutsåld just nu'
     buy = (f'<div class="pd-qty" role="group" aria-label="Antal"><button type="button" data-pq="-1" aria-label="Minska antal">−</button><output aria-live="polite" data-pq-out>1</output><button type="button" data-pq="1" aria-label="Öka antal">+</button></div>'
            f'<button class="btn btn-r pd-add" type="button" data-add="{p["id"]}" data-n="1">Lägg i varukorgen</button>') if p['av'] else \
-          '<button class="btn btn-o pd-add" type="button" data-watch aria-pressed="false">Bevaka</button><p class="pd-note">Se liknande varor i lager nedan.</p>'
+          '<button class="btn btn-o pd-add" type="button" data-watch aria-pressed="false">Bevaka</button>'
+    altbox = ''
+    if not p['av']:
+        ax, why = alt_for(p)
+        if ax:
+            altbox = (f'<div class="pd-alt"><p class="pd-alt-h">{e(why)}</p><div class="pd-alt-r">'
+                      f'<a class="pd-alt-img" href="{url(ax)}" tabindex="-1" aria-hidden="true"><img src="{IMG}{ax["img"][0]}.webp" alt="" width="900" height="900" loading="lazy"></a>'
+                      f'<div><a class="pd-alt-n" href="{url(ax)}">{e(ax["n"])}</a><span>{e(ax["m"])} · {kr(ax["p"])}</span></div>'
+                      f'<button class="btn btn-r btn-s" type="button" data-add="{ax["id"]}">Köp<span class="sr"> {e(ax["n"])}</span></button></div></div>')
     parts = [s.strip() for s in p['d'].split('✓') if s.strip()]
     desc = f'<p>{e(parts[0])}</p>' + (f'<ul class="ticks">{"".join(f"<li>{e(s)}</li>" for s in parts[1:])}</ul>' if len(parts) > 1 else '') if parts else f'<p>{e(p["m"])}.</p>'
     rate = (f'<a class="pd-rate" href="#pd-rev">{len(mine)} {"kundrecension" if len(mine) == 1 else "kundrecensioner"}</a>' if mine else
@@ -487,7 +538,7 @@ for p in P:
     {rate}
     <p class="pd-price">{price}</p>
     <p class="pd-stock">{stock}</p>
-    <div class="pd-buy">{buy}</div>
+    {altbox}<div class="pd-buy">{buy}</div>
     {sizes(sortkey(p)) if sortkey(p) else ''}
     <ul class="pd-usp">
       <li>Fri frakt över 600 kr, annars 69 kr</li>
@@ -517,6 +568,7 @@ korg = f'''<nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Sta
   <aside class="cp-sum" aria-label="Summering">
     <h2>Summering</h2>
     <dl><div><dt>Varor</dt><dd data-cp-sub>0 kr</dd></div><div><dt>Frakt</dt><dd data-cp-ship>–</dd></div><div class="tot"><dt>Totalt inkl. moms</dt><dd data-cp-tot>0 kr</dd></div></dl>
+<details class="gift" data-gift-box><summary>Det är en present</summary><label class="gift-l" for="gift-p">Hälsning till mottagaren</label><textarea id="gift-p" data-gift maxlength="200" rows="3" placeholder="Till exempel: God jul och trevlig filmkväll"></textarea><p class="gift-n">Följer med som en anteckning på ordern.</p></details>
     <a class="btn btn-r btn-block" href="https://thepoppingcompany.se/collections/produkter">Fortsätt i butikens kassa</a>
     <p class="fine">Konceptsida. Kassan finns i The Popping Companys butik, där varorna läggs i korgen på nytt.</p>
     <div class="ft-pay cp-pay" aria-label="Betalsätt"><span>Klarna</span><span>Apple Pay</span><span>PayPal</span></div>
