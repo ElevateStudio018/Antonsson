@@ -28,6 +28,7 @@
     { id: 'outdoor', n: 'Outdoor Popper', c: 'Tillbehör', m: 'För öppen eld', p: null, sold: null, img: 'outdoor', wide: 1 },
     { id: 'spray', n: 'Oljespray flaska', c: 'Tillbehör', m: 'Tillbehör', p: 89, sold: true },
   ];
+  const COL = { Sorter: 'singelprodukter', Kits: 'kits', Kryddor: 'kryddor', 'Tillbehör': 'tillbehor' };
   const by = Object.fromEntries(P.map((x) => [x.id, x]));
 
   const card = (x) => `
@@ -44,29 +45,6 @@
     </article>`;
 
   $$('[data-rail]').forEach((r) => { r.innerHTML = r.dataset.rail.split(',').map((id) => card(by[id])).join(''); });
-  const grid = $('[data-grid]');
-  grid.innerHTML = P.map(card).join('');
-  const items = $$('.pc', grid);
-
-  // ---------- Filter ----------
-  let f = 'Alla';
-  function apply() {
-    const s = $('[data-sort]').value, stock = $('[data-stock]').checked;
-    const list = [...items].sort((a, b) => s === 'pa' ? a.dataset.p - b.dataset.p : s === 'pd' ? (b.dataset.p % 99999) - (a.dataset.p % 99999) : s === 'n' ? a.dataset.n.localeCompare(b.dataset.n, 'sv') : P.indexOf(by[a.dataset.id]) - P.indexOf(by[b.dataset.id]));
-    let n = 0;
-    list.forEach((el) => {
-      const ok = (f === 'Alla' || (f === '1 kg' ? el.dataset.kg === '1' : el.dataset.c === f)) && !(stock && el.dataset.sold === '1');
-      el.hidden = !ok; if (ok) n++; grid.append(el);
-    });
-    $('[data-count]').textContent = `${n} ${n === 1 ? 'produkt' : 'produkter'}`;
-  }
-  const setF = (v) => { f = v; $$('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === v))); apply(); };
-  $$('[data-f]').forEach((b) => b.addEventListener('click', () => setF(b.dataset.f)));
-  $('[data-sort]').addEventListener('change', apply);
-  $('[data-stock]').addEventListener('change', apply);
-  $$('[data-go]').forEach((a) => a.addEventListener('click', () => setF(a.dataset.go)));
-  apply();
-
   // ---------- Karusellpilar ----------
   $$('[data-scroll]').forEach((b) => b.addEventListener('click', () => { const r = document.getElementById(b.dataset.scroll); r.scrollBy({ left: +b.dataset.dir * r.clientWidth * 0.8, behavior: 'smooth' }); }));
 
@@ -76,10 +54,9 @@
     const v = q.value.trim().toLowerCase();
     if (!v) { sugg.hidden = true; return; }
     const hits = P.filter((x) => (x.n + ' ' + x.c + ' ' + x.m).toLowerCase().includes(v)).slice(0, 6);
-    sugg.innerHTML = hits.length ? hits.map((x) => `<li><a href="#sortiment" data-hit="${x.id}"><span class="th">${x.img ? `<img src="${IMG}${x.img}-s.webp" alt="">` : ''}</span>${x.n}<em>${x.p == null ? 'Se pris' : kr(x.p)}</em></a></li>`).join('') : '<li class="none">Inga träffar</li>';
+    sugg.innerHTML = hits.length ? hits.map((x) => `<li><a href="https://thepoppingcompany.se/collections/${COL[x.c]}"><span class="th">${x.img ? `<img src="${IMG}${x.img}-s.webp" alt="">` : ''}</span>${x.n}<em>${x.p == null ? 'Se pris' : kr(x.p)}</em></a></li>`).join('') : '<li class="none">Inga träffar</li>';
     sugg.hidden = false;
   });
-  sugg.addEventListener('click', (e) => { const a = e.target.closest('[data-hit]'); if (!a) return; const x = by[a.dataset.hit]; setF(x.kg ? '1 kg' : x.c); sugg.hidden = true; q.value = ''; });
   $('[data-search]').addEventListener('submit', (e) => { e.preventDefault(); sugg.querySelector('a')?.click(); });
   document.addEventListener('click', (e) => { if (!e.target.closest('[data-search]')) sugg.hidden = true; });
 
@@ -124,6 +101,17 @@
     if (w) { const on = w.getAttribute('aria-pressed') !== 'true'; w.setAttribute('aria-pressed', String(on)); w.textContent = on ? 'Bevakas' : 'Bevaka'; toast(on ? 'Vi mejlar när varan är tillbaka.' : 'Bevakningen är borttagen.'); }
   });
   render();
+
+  // ---------- Film ----------
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hv = $('.hero-v'), pb = $('[data-pause]');
+  const setPaused = (on) => { if (on) hv.pause(); else hv.play().catch(() => {}); pb.setAttribute('aria-pressed', String(on)); pb.setAttribute('aria-label', on ? 'Spela filmen' : 'Pausa filmen'); };
+  if (still) setPaused(true);
+  pb.addEventListener('click', () => setPaused(pb.getAttribute('aria-pressed') !== 'true'));
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.25 });
+    $$('[data-lazyv]').forEach((v) => io.observe(v));
+  }
 
   // ---------- Meny och nyhetsbrev ----------
   const burger = $('[data-burger]'), mnav = $('#mnav');

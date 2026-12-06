@@ -9,7 +9,7 @@ Konceptsajt för The Popping Company. En sida, ett formspråk: krämvitt papper,
 
 ## Förslag 2 · butik
 
-`forslag-butik/index.html` är samma produkter i ett klassiskt nordiskt butiksupplägg i stil med större outdoorbutiker: vinröd header med sök, kategorimeny, kategorirutor, produktkaruseller, kampanjblock, hela sortimentet med filter och sortering, journal och nyhetsbrev. Formspråket ligger i `assets/butik.css` och logiken i `assets/butik.js` (Archivo som typsnitt).
+`forslag-butik/index.html` är samma produkter i ett klassiskt nordiskt butiksupplägg i stil med större outdoorbutiker: film överst (företagets egen), kategorirutor, bästsäljare, kampanjblock, erbjudanden, berättelsen "Från fält till burk" med fabriks- och fältfilm, återförsäljare och nyhetsbrev. Kategorierna länkar till butikens riktiga kategorisidor. Formspråket ligger i `assets/butik.css` och logiken i `assets/butik.js` (Archivo som typsnitt).
 
 Öppna `index.html` direkt i webbläsaren. Inget byggsteg.
 
