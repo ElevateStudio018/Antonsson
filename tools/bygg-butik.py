@@ -107,6 +107,14 @@ def sizes(active):
     alt = ', '.join(f'{SORTCOL[k][0]} {w}' for k, _, w in SIZE)
     return f'<figure class="sz"><figcaption>Poppad storlek, ungefär</figcaption><ul aria-hidden="true">{lis}</ul><p class="sr">Storlek poppad: {e(alt)}.</p></figure>'
 
+def short(p):
+    c = p['c']
+    if c == 'sorter': return 'Gourmetkärnor'
+    if c == 'storpack': return 'Storpack'
+    if c == 'kits': return 'Presentask' if 'Presentask' in p['m'] else 'Kit'
+    if c == 'kryddor': return 'Popcornkrydda' if p['m'] == 'Popcornkrydda' else 'Havssalt'
+    return 'Tillbehör'
+
 def card(p):
     sale = onsale(p)
     badge = f'<span class="badge">−{pct(p)} %</span>' if sale else '' if p['av'] else '<span class="badge gray">Slutsåld</span>'
@@ -119,7 +127,7 @@ def card(p):
             f'<img src="{IMG}{p["img"][0]}.webp" alt="" loading="lazy" width="900" height="900">{alt}{badge}</a>'
             f'<div class="pc-row"><h3 class="pc-n"><a href="{url(p)}">{e(p["n"])}</a></h3>'
             f'<span class="pc-p{" sale" if sale else ""}">{price}</span></div>'
-            f'<p class="pc-m">{dot(p)}{e(p["m"])}</p>{btn}</article>')
+            f'<p class="pc-m">{e(short(p))}</p>{btn}</article>')
 
 write_data()
 
@@ -290,9 +298,10 @@ def revcard(r, show_prod=True):
             f'<figcaption><b>{e(r["who"])}</b> · Verifierat köp{prod}</figcaption></figure>')
 
 # ================= Start =================
-cat_tiles = [('sorter', 'big-yellow-1'), ('storpack', '1kg-ekologiska-big-yellow-1'), ('kits', 'the-christmas-selection-1'),
-             ('kryddor', 'sourcream-chives-popcornkrydd-1'), ('tillbehor', 'micropopper-1'), ('erbjudanden', 'outdoor-popper-1')]
-cats = ''.join(f'<li><a href="{curl(c)}"><span class="tile"><img src="{IMG}{i}.webp" alt="" loading="lazy" width="900" height="900"></span>{e(CATS[c][0])}</a></li>' for c, i in cat_tiles)
+cat_tiles = [('Sorter', curl('sorter'), 'big-yellow-1'), ('Kits', curl('kits'), 'the-popcorn-tasting-kit-1'), ('Kryddor', curl('kryddor'), 'sourcream-chives-popcornkrydd-1'),
+             ('Micropopper', url(by['micropopper']), 'micropopper-1'), ('1 kg-påsar', curl('storpack'), '1kg-ekologiska-big-yellow-1'), ('Öppen eld', url(by['outdoor-popper']), 'outdoor-popper-1'),
+             ('Presenter', url(by['the-christmas-selection']), 'the-christmas-selection-1'), ('Erbjudanden', curl('erbjudanden'), 'perfect-mix-380g-1')]
+cats = ''.join(f'<li><a href="{h}"><span class="tile"><img src="{IMG}{i}.webp" alt="" loading="lazy" width="900" height="900"></span>{e(t)}</a></li>' for t, h, i in cat_tiles)
 
 # I lager nu: butikens bästsäljare först, sedan övriga varor i lager. Slutsålt visas inte på startsidan.
 instock = [by[i] for i in BEST if by[i]['av']] + [p for p in P if p['av'] and p['id'] not in BEST]
@@ -389,12 +398,12 @@ home = f'''<section class="hero">
 </section>
 
 <section class="sec rv" aria-labelledby="kat-h">
-  <h2 class="sec-h" id="kat-h">Handla efter kategori</h2>
+  <h2 class="sec-h" id="kat-h">Populära kategorier</h2>
   <ul class="cats">{cats}</ul>
 </section>
 
 <section class="sec rv" aria-labelledby="best-h">
-  <div class="sec-row"><div><h2 class="sec-h" id="best-h">I lager och redo att skickas</h2><p class="sec-sub">Bästsäljarna först. Nästa leverans går tisdag eller torsdag.</p></div><a class="see-all" href="{curl("bastsaljare")}">Alla bästsäljare</a>{arrows('best')}</div>
+  <div class="sec-row"><h2 class="sec-h" id="best-h">Bästsäljare just nu</h2>{arrows('best')}</div>
   {rail(instock, 'best')}
 </section>
 
