@@ -293,9 +293,9 @@ def page(fname, title, desc, body, kind, active=None, og_img='../assets/img/fami
     (OUT / fname).write_text(doc, encoding='utf-8')
 
 def revcard(r, show_prod=True):
-    prod = f'<br><a href="{url(by[r["p"]])}">{e(by[r["p"]]["n"])}</a>' if show_prod and r['p'] in by else ''
-    return (f'<figure class="rc"><span class="stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>{e(r["t"])}</blockquote>'
-            f'<figcaption><b>{e(r["who"])}</b> · Verifierat köp{prod}</figcaption></figure>')
+    prod = f'<a href="{url(by[r["p"]])}">{e(by[r["p"]]["n"])}</a>' if show_prod and r['p'] in by else ''
+    return (f'<figure class="rc"><blockquote>{e(r["t"])}</blockquote>'
+            f'<figcaption><b>{e(r["who"])}</b>{prod}</figcaption></figure>')
 
 # ================= Start =================
 cat_tiles = [('Sorter', curl('sorter'), 'big-yellow-1'), ('Kits', curl('kits'), 'the-popcorn-tasting-kit-1'), ('Kryddor', curl('kryddor'), 'sourcream-chives-popcornkrydd-1'),
@@ -371,7 +371,7 @@ SCHOOL = f'''<section class="school rv" id="poppskolan" aria-labelledby="school-
   <a class="recipe" href="{BLOG}recept-pa-chokladpopcorn-med-en-twist-av-havssalt"><img src="../assets/img/recept.webp" alt="" loading="lazy" width="800" height="800"><span><small>Recept</small><b>Chokladpopcorn med havssalt</b></span><i aria-hidden="true">→</i></a>
 </section>'''
 
-HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.', 'Äntligen'), ('Özcan I.', 'Bra investering'), ('Susanne L.', 'Riktigt nöjd'), ('Agneta', 'Små goda'), ('Marita B.', 'Bästa bästa'), ('Anna G.', 'Jättebra')]
+HOME_REV = [('Annica R.', 'Dom är'), ('Ingrid E.', 'Äntligen'), ('Özcan I.', 'Bra investering'), ('Susanne L.', 'Riktigt nöjd'), ('Agneta', 'Små goda'), ('Marita B.', 'Bästa bästa'), ('Anna G.', 'Jättebra')]
 revs_home = ''.join(revcard(next(r for r in REV['reviews'] if r['who'] == w and r['t'].startswith(t))) for w, t in HOME_REV)
 spice = by['sourcream-chives-popcornkrydd']
 
@@ -401,7 +401,6 @@ home = f'''<section class="hero">
 <section class="fam rv" aria-labelledby="fam-h">
   <div class="fam-img"><img src="../assets/img/familj-s.webp" srcset="../assets/img/familj-s.webp 800w, ../assets/img/familj.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="720" alt="Familjen bakom The Popping Company vinkar framför fabriken" loading="lazy"></div>
   <div class="fam-t">
-    <p class="kick">Familjeföretag</p>
     <h2 id="fam-h">Det började vid ett köksbord, inte i en fabrik</h2>
     <p>Efter ett avsnitt av Shark Tank beställde familjen 17 ton kärnor från en farm i USA. I dag fyller och etiketterar vi varje burk för hand i egen fabrik, och äldste sonen Cliff driver bolaget vidare som vd.</p>
     <a class="btn btn-r" href="#historia">Från fält till burk</a>
@@ -440,35 +439,28 @@ home = f'''<section class="hero">
 </section>
 
 <section class="sec rv" id="omdomen" aria-labelledby="rev-h">
-  <div class="rev-head">
-    <div class="rev-score"><b>{SCORE}</b><span class="stars" aria-hidden="true">★★★★★</span><span>{REV["count"]} recensioner</span></div>
-    <div><h2 class="sec-h" id="rev-h">Vad kunderna säger</h2>
-      <p class="rev-sub">Ett urval från verifierade köp. Och pressen: <a href="{url(spice)}">”Sveriges bästa popcornkrydda”</a>, Helsingborgs Dagblad om Sourcream &amp; Chives.</p></div>
-    {arrows('revs')}
-  </div>
+  <div class="sec-row"><h2 class="sec-h" id="rev-h">Vad kunderna säger</h2><p class="rev-sum">{SCORE} av 5 från {REV["count"]} recensioner</p>{arrows('revs')}</div>
   <div class="rail rev-rail" id="revs">{revs_home}</div>
 </section>
 
-{SCHOOL}
 
 
 <section class="route" id="historia" aria-labelledby="route-h">
   <header class="route-head rv">
-    <p class="kick">Från fält till burk</p>
     <h2 id="route-h">Varje kärna har en lång väg hem</h2>
-    <p>Från en familjefarm i USA till ert skafferi, i tre steg.</p>
+    <p>Från en familjefarm i USA till ert skafferi.</p>
   </header>
   <article class="ch rv">
     <div class="ch-media"><video muted loop playsinline preload="none" poster="../assets/img/falt-poster.webp" data-lazyv aria-hidden="true"><source src="../assets/img/falt.mp4" type="video/mp4"></video></div>
-    <div class="ch-text"><span class="ch-n" aria-hidden="true">01</span><h3>Fältet</h3><p>Kärnorna odlas av en familjefarm i USA. Icke-GMO och inga tillsatser, bara majs som får mogna på stjälken.</p></div>
+    <div class="ch-text"><h3>Fältet</h3><p>Kärnorna odlas av en familjefarm i USA. Icke-GMO och inga tillsatser, bara majs som får mogna på stjälken.</p></div>
   </article>
   <article class="ch ch-flip rv">
     <div class="ch-media"><img src="../assets/img/warehouse-s.webp" srcset="../assets/img/warehouse-s.webp 800w, ../assets/img/warehouse.webp 1600w" sizes="(min-width: 900px) 55vw, 100vw" width="800" height="959" alt="Lagret med pallar av popcornkärnor" loading="lazy"></div>
-    <div class="ch-text"><span class="ch-n" aria-hidden="true">02</span><h3>17 ton på en gång</h3><p>Farmen krävde en hel container som minsta order. Vi tog risken och fyllde lagret.</p></div>
+    <div class="ch-text"><h3>17 ton på en gång</h3><p>Farmen krävde en hel container som minsta order. Vi tog risken och fyllde lagret.</p></div>
   </article>
   <article class="ch rv">
     <div class="ch-media"><video muted loop playsinline preload="none" poster="../assets/img/fabrik-poster.webp" data-lazyv aria-hidden="true"><source src="../assets/img/fabrik.mp4" type="video/mp4"></video></div>
-    <div class="ch-text"><span class="ch-n" aria-hidden="true">03</span><h3>Fabriken</h3><p>Burkarna fylls och etiketteras för hand, en sort i taget. Sedan går de till över 20 000 kunder och fler än 200 butiker.</p><a class="btn btn-r" href="{curl("sorter")}">Handla sorter</a></div>
+    <div class="ch-text"><h3>Fabriken</h3><p>Burkarna fylls och etiketteras för hand, en sort i taget. Sedan går de till över 20 000 kunder och fler än 200 butiker.</p><a class="btn btn-r" href="{curl("sorter")}">Handla sorter</a></div>
   </article>
 </section>
 

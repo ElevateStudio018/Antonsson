@@ -145,21 +145,15 @@ ul{list-style:none}
 @media (min-width:900px){.fam{grid-template-columns:1fr 1fr}}
 
 /* Recensioner */
-.rev-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px 28px;align-items:center;margin-bottom:24px}
-.rev-head .sec-h{margin-bottom:4px}
-.rev-sub{color:var(--muted);font-size:.92rem}
-.rev-score{display:grid;justify-items:center;padding:12px 18px;background:var(--wine);color:#fff;border-radius:8px;min-width:120px}
-.rev-score b{font:900 2.6rem/1 var(--f);font-stretch:108%}
-.rev-score span:last-child{font-size:.78rem;font-weight:600;opacity:.85}
-@media (max-width:640px){.rev-head{grid-template-columns:auto 1fr}}
+.rev-sum{margin-left:auto;font-weight:700;color:var(--muted)}
+@media (max-width:700px){.rev-sum{margin-left:0;flex-basis:100%}}
 .rail.rev-rail{grid-auto-columns:min(80vw,320px)}
 @media (min-width:900px){.rail.rev-rail{grid-auto-columns:calc((100% - 3*16px)/4)}}
-.rc{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--sand);border-radius:8px;min-height:100%}
-.rc blockquote{font-weight:600;font-size:1rem;line-height:1.5;flex:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;line-clamp:7;overflow:hidden}
-.rc blockquote::before{content:"”";font:900 2rem/0 var(--f);color:var(--wine);vertical-align:-.35em;margin-right:4px}
-.rc figcaption{font-size:.84rem;color:var(--muted);line-height:1.5}
+.rc{display:flex;flex-direction:column;gap:16px;padding-top:20px;border-top:2px solid var(--ink);min-height:100%}
+.rc blockquote{font-weight:500;font-size:1.15rem;line-height:1.45;letter-spacing:-.005em;flex:1}
+.rc figcaption{display:grid;gap:2px;font-size:.9rem;color:var(--muted)}
 .rc figcaption b{color:var(--ink)}
-.rc figcaption a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.rc figcaption a{color:var(--muted);text-underline-offset:3px}
 .pd-rate{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--muted);text-underline-offset:3px}
 .pd-rate .stars{color:var(--ink)}
 .pd-rev[hidden]{display:none}
