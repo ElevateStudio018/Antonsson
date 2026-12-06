@@ -12,8 +12,11 @@ Konceptsajt för The Popping Company. En sida, ett formspråk: krämvitt papper,
 `forslag-butik/` är en butik i nordisk storbutiksstil med fyra sidor som delar header, megameny, korg och sidfot:
 
 - `index.html` – film överst, familjen, kategorier, bästsäljare, sortguiden "Hitta er sort", kampanjblock, recensioner, erbjudanden, citat, "Från fält till burk" och återförsäljare.
-- `kategori.html?c=sorter|storpack|kits|kryddor|tillbehor|erbjudanden|bastsaljare` – kategorisida med sortering och lagerfilter.
-- `produkt.html?p=<handle>` – produktsida med bildgalleri, antal, leveransinfo, beskrivning och "Passar bra med".
+- `kategori-<id>.html` (sorter, storpack, kits, kryddor, tillbehor, erbjudanden, bastsaljare) – färdigbyggd kategorisida med sortering och lagerfilter.
+- `produkt-<handle>.html` – färdigbyggd produktsida med bildgalleri, antal, leveransinfo, beskrivning, recensioner, "Passar bra med", OG-taggar och strukturerad produktdata (JSON-LD).
+- `produkt.html` och `kategori.html` skickar bara gamla länkar (`?p=` / `?c=`) vidare.
+
+Allt innehåll finns i HTML:en. JavaScript lägger bara till korg, sök, megameny, sortering och rörelse, så sidorna fungerar och kan delas och indexeras även utan skript.
 - `korg.html` – varukorg med frakt och summering. Kassan länkar vidare till den riktiga butiken.
 
 Säsongen (jul, sommar, övrigt) styr toppraden och kampanjblocket automatiskt efter månad.
