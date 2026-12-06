@@ -9,7 +9,16 @@ Konceptsajt för The Popping Company. En sida, ett formspråk: krämvitt papper,
 
 ## Förslag 2 · butik
 
-`forslag-butik/index.html` är samma produkter i ett klassiskt nordiskt butiksupplägg i stil med större outdoorbutiker: film överst (företagets egen), kategorirutor, bästsäljare, kampanjblock, erbjudanden, berättelsen "Från fält till burk" med fabriks- och fältfilm, återförsäljare och nyhetsbrev. Kategorierna länkar till butikens riktiga kategorisidor. Formspråket ligger i `assets/butik.css` och logiken i `assets/butik.js` (Archivo som typsnitt).
+`forslag-butik/` är en butik i nordisk storbutiksstil med fyra sidor som delar header, megameny, korg och sidfot:
+
+- `index.html` – film överst, kategorier, bästsäljare, kampanjblock, erbjudanden, citat, "Från fält till burk" och återförsäljare.
+- `kategori.html?c=sorter|storpack|kits|kryddor|tillbehor|erbjudanden|bastsaljare` – kategorisida med sortering och lagerfilter.
+- `produkt.html?p=<handle>` – produktsida med bildgalleri, antal, leveransinfo, beskrivning och "Passar bra med".
+- `korg.html` – varukorg med frakt och summering. Kassan länkar vidare till den riktiga butiken.
+
+Säsongen (jul, sommar, övrigt) styr toppraden och kampanjblocket automatiskt efter månad.
+
+Sidorna byggs av `tools/bygg-butik.py` från `tools/butik-produkter.json`, en ögonblicksbild av butikens produktdata (priser, lager, texter) från den 6 december 2026. Kör `python3 tools/bygg-butik.py` efter ändringar. Produktfotona i `assets/shop/` är butikens egna. 1 kg Blue saknar produktfoto i butiken och visas inte. Butiken har inga recensioner, så inga betyg visas. Formspråket finns i `assets/butik.css` och logiken i `assets/butik.js`.
 
 Öppna `index.html` direkt i webbläsaren. Inget byggsteg.
 
