@@ -1,6 +1,7 @@
 // Förslag 2 · butik. Gemensam logik för start, kategori, produkt och varukorg. Inga bibliotek.
 (() => {
-  const { P, BEST, CATS } = window.TPC;
+  const { P, BEST, CATS, REV } = window.TPC;
+  const SCORE = REV.score.toFixed(1).replace('.', ',');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const kr = (n) => `${n.toLocaleString('sv-SE')} kr`;
@@ -196,6 +197,14 @@
     // Passar bra med: kryddor till kärnor, kärnor till tillbehör
     const pair = { sorter: ['sourcream-chives-popcornkrydd', 'chili-cheese', 'micropopper', 'utan-namn-23mars_07-44'], storpack: ['sourcream-chives-popcornkrydd', 'chili-cheese', 'olje-spray-flaska', 'micropopper'], kryddor: ['olje-spray-flaska', 'big-yellow', 'white-mini-380g', 'micropopper'], tillbehor: ['big-yellow', 'white-mini-380g', 'sourcream-chives-popcornkrydd', 'olje-spray-flaska'], kits: ['sourcream-chives-popcornkrydd', 'big-yellow', 'the-christmas-selection', 'the-premium-selection'] }[x.c];
     $('[data-related]').innerHTML = pair.filter((id) => id !== x.id).slice(0, 4).map((id) => card(by[id])).join('');
+    // Recensioner för just den här produkten, annars butikens snitt
+    const mine = REV.reviews.filter((r) => r.p === x.id);
+    $('[data-pd-rate-t]').textContent = mine.length ? `${SCORE} i butikens snitt · ${mine.length} ${mine.length === 1 ? 'recension' : 'recensioner'} nedan` : `${SCORE} av 5 i butikens snitt (${REV.count} recensioner)`;
+    if (!mine.length) $('[data-pd-rate]').href = 'index.html#omdomen';
+    if (mine.length) {
+      $('[data-pd-rev]').hidden = false;
+      $('[data-pd-rev-list]').innerHTML = mine.map((r) => `<figure class="rc"><span class="stars" aria-label="5 av 5">★★★★★</span><blockquote>${esc(r.t)}</blockquote><figcaption><b>${esc(r.who)}</b> · Verifierat köp</figcaption></figure>`).join('');
+    }
     // Fast köpknapp på mobil när huvudknappen har scrollat ur bild
     if (x.av) {
       const bar = $('[data-sticky]'); $('[data-sticky-n]').innerHTML = `${esc(x.n)} <b>${kr(x.p)}</b>`;

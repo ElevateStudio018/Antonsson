@@ -8,6 +8,8 @@ import json, html, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 raw = {p['h']: p for p in json.load(open(ROOT / 'tools/butik-produkter.json', encoding='utf-8'))}
+REV = json.load(open(ROOT / 'tools/butik-recensioner.json', encoding='utf-8'))
+SCORE = f"{REV['score']:.1f}".replace('.', ',')
 
 # handle: (namn, kategori, kort rad, bilder som inte är reklamgrafik)
 SKIP_IMG = {'micropopper-2', 'perfect-mix-380g-2'}
@@ -63,7 +65,7 @@ by = {p['id']: p for p in P}
 BEST = sorted(BEST, key=lambda i: not by[i]['av'])
 
 js = ('// Genererad av tools/bygg-butik.py. Ögonblicksbild av thepoppingcompany.se 2026-12-06.\n'
-      'window.TPC = ' + json.dumps({'P': P, 'BEST': BEST, 'CATS': {k: {'t': v[0], 'd': v[1], 'shop': v[2]} for k, v in CATS.items()}},
+      'window.TPC = ' + json.dumps({'P': P, 'BEST': BEST, 'REV': REV, 'CATS': {k: {'t': v[0], 'd': v[1], 'shop': v[2]} for k, v in CATS.items()}},
                                    ensure_ascii=False, separators=(',', ':')) + ';\n')
 (ROOT / 'assets/tpc-data.js').write_text(js, encoding='utf-8')
 
@@ -225,6 +227,12 @@ tiles = [('kategori.html?c=sorter', 'big-yellow-1', 'Sorter'), ('kategori.html?c
 cats = ''.join(f'<li><a href="{h}"><span class="tile"><img src="{IMG}{i}.webp" alt="" loading="lazy" width="900" height="900"></span>{t}</a></li>' for h, i, t in tiles)
 offers = [p['id'] for p in P if p['was'] and p['was'] > p['p']]
 spice = by['sourcream-chives-popcornkrydd']
+HOME_REV = [('Carl M.', 'Cinema-grade'), ('Annica R.', 'Dom är'), ('Ingrid E.', 'Äntligen'), ('Özcan I.', 'Bra investering'), ('Susanne L.', 'Riktigt nöjd'), ('Agneta', 'Små goda'), ('Marita B.', 'Bästa bästa'), ('Anna G.', 'Jättebra')]
+def revcard(r):
+    prod = f'<a href="produkt.html?p={r["p"]}">{e(by[r["p"]]["n"])}</a>' if r['p'] in by else ''
+    return (f'<figure class="rc"><span class="stars" aria-label="5 av 5">★★★★★</span><blockquote>{e(r["t"])}</blockquote>'
+            f'<figcaption><b>{e(r["who"])}</b> · Verifierat köp{"<br>" + prod if prod else ""}</figcaption></figure>')
+revs_home = ''.join(revcard(next(r for r in REV['reviews'] if r['who'] == w and r['t'].startswith(t))) for w, t in HOME_REV)
 
 home = f'''<section class="hero">
   <video class="hero-v" autoplay muted loop playsinline preload="auto" poster="../assets/img/hero-poster.webp" aria-hidden="true"><source src="../assets/img/hero.mp4" type="video/mp4"></video>
@@ -233,8 +241,20 @@ home = f'''<section class="hero">
     <h1>Seriously good popcorn</h1>
     <p>Familjeodlade kärnor, handpackade i vår egen fabrik.</p>
     <div class="hero-btns"><a class="btn btn-w" href="kategori.html?c=sorter">Handla sorter</a><a class="btn btn-ghost" href="kategori.html?c=kits">Se kits</a></div>
+    <a class="hero-proof" href="#omdomen"><span class="stars" aria-hidden="true">★★★★★</span>{SCORE} av 5 från {REV["count"]} recensioner · 20 000+ kunder</a>
   </div>
   <button class="hero-pause" type="button" data-pause aria-label="Pausa filmen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+</section>
+
+<section class="fam rv" aria-labelledby="fam-h">
+  <div class="fam-img"><img src="../assets/img/familj-s.webp" srcset="../assets/img/familj-s.webp 800w, ../assets/img/familj.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="720" alt="Familjen bakom The Popping Company vinkar framför fabriken" loading="lazy"></div>
+  <div class="fam-t">
+    <p class="kick">Familjeföretag</p>
+    <h2 id="fam-h">Vi står själva i fabriken</h2>
+    <p>Allt började vid köksbordet efter ett avsnitt av Shark Tank. I dag fyller och etiketterar vi varje burk för hand, och äldste sonen Cliff driver bolaget vidare som vd.</p>
+    <ul class="fam-f"><li><b>{SCORE}</b><span>av 5 i betyg</span></li><li><b>{REV["count"]}</b><span>recensioner</span></li><li><b>20 000+</b><span>kunder</span></li></ul>
+    <a class="btn btn-r" href="#historia">Se resan från fält till burk</a>
+  </div>
 </section>
 
 <section class="sec rv" aria-labelledby="kat-h">
@@ -259,6 +279,15 @@ home = f'''<section class="hero">
     <span class="camp-price">Outdoor Popper {kr(by["outdoor-popper"]["p"])} <s>{kr(by["outdoor-popper"]["was"])}</s></span>
     <span class="camp-btns"><a class="btn btn-y" href="produkt.html?p=outdoor-popper">Till Outdoor Popper</a><a class="btn btn-line" href="kategori.html?c=kryddor">Kryddor</a></span>
   </div>
+</section>
+
+<section class="sec rv" id="omdomen" aria-labelledby="rev-h">
+  <div class="rev-head">
+    <div class="rev-score"><b>{SCORE}</b><span class="stars" aria-hidden="true">★★★★★</span><span>{REV["count"]} recensioner</span></div>
+    <div><h2 class="sec-h" id="rev-h">Vad kunderna säger</h2><p class="rev-sub">Ett urval av recensioner från verifierade köp i butiken.</p></div>
+    {arrows('revs')}
+  </div>
+  <div class="rail rev-rail" id="revs">{revs_home}</div>
 </section>
 
 <section class="sec rv" id="erbjudanden" aria-labelledby="erb-h">
@@ -339,6 +368,7 @@ prod = '''<nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Star
     <p class="pd-cat" data-pd-cat></p>
     <h1 data-pd-name></h1>
     <p class="pd-m" data-pd-m></p>
+    <a class="pd-rate" href="#pd-rev" data-pd-rate><span class="stars" aria-hidden="true">★★★★★</span><span data-pd-rate-t></span></a>
     <p class="pd-price" data-pd-price></p>
     <p class="pd-stock" data-pd-stock></p>
     <div class="pd-buy" data-pd-buy></div>
@@ -352,6 +382,10 @@ prod = '''<nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Star
     <details class="pd-acc"><summary>Frakt och retur</summary><div><p>Vi levererar inom Sverige. Fri frakt på beställningar över 600 kr, annars 69 kr per order. 14 dagars ångerrätt på oöppnade varor i originalförpackning.</p></div></details>
   </div>
 </article>
+<section class="sec pd-rev" id="pd-rev" aria-labelledby="pdr-h" data-pd-rev hidden>
+  <div class="sec-row"><h2 class="sec-h" id="pdr-h">Recensioner</h2></div>
+  <div class="rail rail-static rail-4" data-pd-rev-list></div>
+</section>
 <section class="sec" aria-labelledby="rel-h"><div class="sec-row"><h2 class="sec-h" id="rel-h">Passar bra med</h2></div><div class="rail rail-static rail-4" data-related></div></section>
 <div class="sticky-buy" data-sticky hidden><span data-sticky-n></span><button class="btn btn-r btn-s" type="button" data-sticky-btn>Köp</button></div>'''
 (ROOT / 'forslag-butik/produkt.html').write_text(page('Produkt · The Popping Company', 'Produkt från The Popping Company.', prod, 'product'), encoding='utf-8')
